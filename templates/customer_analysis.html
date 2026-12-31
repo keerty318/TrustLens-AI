@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Analysis | TrustLens AI</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css') }}">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='bootstrap-icons/font/bootstrap-icons.css') }}">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .analysis-wrapper {
+            margin-left: 290px;
+            padding: 30px;
+        }
+
+        .analysis-card {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .result-card {
+            border-radius: 18px;
+            border: none;
+        }
+
+        .score-number {
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .action-item {
+            padding: 10px 14px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            color: #0d6efd;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .customer-select-card {
+            border-radius: 18px;
+            border: none;
+            background: #ffffff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .customer-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e7f1ff;
+            color: #0d6efd;
+            font-size: 25px;
+        }
+
+        .profile-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .profile-label {
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .profile-value {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .trust-level {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* ==================================================
+           ENFORCEMENT STYLES
+        ================================================== */
+
+        .enforcement-card {
+            border: none;
+            border-radius: 18px;
+            background: #ffffff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .policy-item {
+            padding: 14px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .policy-label {
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 6px;
+        }
+
+        .policy-value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .allowed-value {
+            color: #198754;
+        }
+
+        .blocked-value {
+            color: #dc3545;
+        }
+
+        .verification-value {
+            color: #fd7e14;
+        }
+
+        .simulation-card {
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            height: 100%;
+            transition: 0.2s ease;
+        }
+
+        .simulation-card:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .simulation-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e7f1ff;
+            color: #0d6efd;
+            font-size: 22px;
+        }
+
+        .simulation-result {
+            margin-top: 12px;
+            display: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .result-allowed {
+            display: block;
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .result-blocked {
+            display: block;
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .result-verification {
+            display: block;
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .result-error {
+            display: block;
+            background: #f8d7da;
+            color: #842029;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    {% include 'navbar.html' %}
+
+
+    <div class="analysis-wrapper">
+
+
+        <!-- ==================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <div class="d-flex justify-content-between
+                    align-items-center mb-4">
+
+            <div>
+
+                <h2 class="fw-bold">
+                    Customer Analysis
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Analyze customer trust before approving orders.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             ERROR MESSAGE
+        ================================================== -->
+
+        {% if error %}
+
+        <div class="alert alert-danger">
+
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+            <strong>Analysis Error:</strong>
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ==================================================
+             CUSTOMER SELECTION
+        ================================================== -->
+
+        {% if not result %}
+
+        <div class="card customer-select-card mb-4">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="customer-icon me-3">
+
+                        <i class="bi bi-person-search"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h5 class="fw-bold mb-1">
+                            Select Customer
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Select a customer from the database to run TrustLens AI analysis.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form method="POST"
+                      action="{{ url_for('analyze_customer') }}">
+
+                    <div class="row align-items-end g-3">
+
+
+                        <!-- CUSTOMER DROPDOWN -->
+
+                        <div class="col-md-9">
+
+                            <label class="form-label fw-semibold">
+                                Customer
+                            </label>
+
+                            <select name="customer_id"
+                                    class="form-select form-select-lg"
+                                    required>
+
+                                <option value="">
+                                    -- Select a Customer --
+                                </option>
+
+
+                                {% for customer in customers %}
+
+                                <option value="{{ customer.customer_id }}">
+
+                                    {{ customer.customer_name }}
+                                    — Customer ID: {{ customer.customer_id }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+
+                            {% if not customers %}
+
+                            <div class="form-text text-danger">
+
+                                No customers available in the database.
+
+                            </div>
+
+                            {% else %}
+
+                            <div class="form-text">
+
+                                {{ customers|length }} customer(s) available.
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ANALYZE BUTTON -->
+
+                        <div class="col-md-3">
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg w-100">
+
+                                <i class="bi bi-cpu me-2"></i>
+
+                                Analyze Customer
+
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ==================================================
+             SELECTED CUSTOMER PROFILE
+        ================================================== -->
+
+        {% if customer %}
+
+        <div class="card analysis-card mb-4">
+
+            <div class="card-body p-4">
+
+
+                <h5 class="section-title">
+
+                    <i class="bi bi-person-badge me-2"></i>
+
+                    Customer Profile
+
+                </h5>
+
+
+                <div class="row g-3">
+
+
+                    <!-- CUSTOMER ID -->
+
+                    <div class="col-md-3">
+
+                        <div class="profile-item">
+
+                            <div class="profile-label">
+                                Customer ID
+                            </div>
+
+                            <div class="profile-value">
+
+                                {{ customer_id or customer.customer_id }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CUSTOMER NAME -->
+
+                    <div class="col-md-3">
+
+                        <div class="profile-item">
+
+                            <div class="profile-label">
+                                Customer Name
+                            </div>
+
+                            <div class="profile-value">
+
+                                {{ customer.customer_name
+                                   or customer.name
+                                   or "N/A" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="col-md-3">
+
+                        <div class="profile-item">
+
+                            <div class="profile-label">
+                                Email
+                            </div>
+
+                            <div class="profile-value">
+
+                                {{ customer.email or "N/A" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="col-md-3">
+
+                        <div class="profile-item">
+
+                            <div class="profile-label">
+                                Phone
+                            </div>
+
+                            <div class="profile-value">
+
+                                {{ customer.phone or "N/A" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AGE -->
+
+                    <div class="col-md-3">
+
+                        <div class="profile-item">
+
+                            <div class="profile-label">
+                                Age
+                            </div>
+
+                            <div class="profile-value">
+
+                                {{ customer.age or "N/A" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COUNTRY -->
+
+                    <div class="col-md-3">
+
+                        <div class="profile-item">
+
+                            <div class="profile-label">
+                                Country
+                            </div>
+
+                            <div class="profile-value">
+
+                                {{ customer.country or "N/A" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CUSTOMER SEGMENT -->
+
+                    <div class="col-md-3">
+
+                        <div class="profile-item">
+
+                            <div class="profile-label">
+                                Customer Segment
+                            </div>
+
+                            <div class="profile-value">
+
+                                {{ customer.customer_segment or "N/A" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PLATFORM -->
+
+                    <div class="col-md-3">
+
+                        <div class="profile-item">
+
+                            <div class="profile-label">
+                                Platform
+                            </div>
+
+                            <div class="profile-value">
+
+                                {{ customer.platform or "N/A" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEVICE -->
+
+                    <div class="col-md-3">
+
+                        <div class="profile-item">
+
+                            <div class="profile-label">
+                                Device
+                            </div>
+
+                            <div class="profile-value">
+
+                                {{ customer.device_type or "N/A" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ==================================================
+             TRUSTLENS RESULT
+        ================================================== -->
+
+        {% if result %}
+
+        <div class="card analysis-card">
+
+            <div class="card-body p-4">
+
+
+                <!-- RESULT HEADER -->
+
+                <div class="d-flex justify-content-between
+                            align-items-center mb-4">
+
+                    <div>
+
+                        <h4 class="fw-bold mb-1">
+
+                            <i class="bi bi-shield-check me-2 text-primary"></i>
+
+                            TrustLens AI Analysis Result
+
+                        </h4>
+
+
+                        {% if assessment_id %}
+
+                        <small class="text-muted">
+
+                            Assessment ID:
+
+                            <strong>
+                                #{{ assessment_id }}
+                            </strong>
+
+                        </small>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     BEHAVIOURAL ANOMALY DETECTION
+                ================================================== -->
+
+                <h5 class="section-title">
+
+                    Behavioural Anomaly Detection
+
+                </h5>
+
+
+                <div class="row g-3 mb-4">
+
+
+                    <!-- PREDICTION -->
+
+                    <div class="col-md-4">
+
+                        <div class="card result-card bg-light">
+
+                            <div class="card-body text-center">
+
+                                <small class="text-muted">
+                                    Prediction
+                                </small>
+
+                                <div class="score-number mt-2">
+
+                                    {{ result.e1.prediction }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RISK -->
+
+                    <div class="col-md-4">
+
+                        <div class="card result-card bg-light">
+
+                            <div class="card-body text-center">
+
+                                <small class="text-muted">
+                                    Risk
+                                </small>
+
+                                <h3 class="fw-bold mt-2">
+
+                                    {{ result.e1.risk }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DECISION SCORE -->
+
+                    <div class="col-md-4">
+
+                        <div class="card result-card bg-light">
+
+                            <div class="card-body text-center">
+
+                                <small class="text-muted">
+                                    Decision Score
+                                </small>
+
+                                <h3 class="fw-bold mt-2">
+
+                                    {{ "%.4f"|format(
+                                        result.e1.decision_score
+                                    ) }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ==================================================
+                     BEHAVIOUR SCORES
+                ================================================== -->
+
+                <h5 class="section-title">
+
+                    Behaviour Scores
+
+                </h5>
+
+
+                <div class="row g-3 mb-4">
+
+
+                    <!-- RBS -->
+
+                    <div class="col">
+
+                        <div class="card text-center result-card">
+
+                            <div class="card-body">
+
+                                <small class="text-muted">
+                                    RBS
+                                </small>
+
+                                <h3 class="fw-bold mt-2">
+
+                                    {{ result.behaviour.RBS }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AIS -->
+
+                    <div class="col">
+
+                        <div class="card text-center result-card">
+
+                            <div class="card-body">
+
+                                <small class="text-muted">
+                                    AIS
+                                </small>
+
+                                <h3 class="fw-bold mt-2">
+
+                                    {{ result.behaviour.AIS }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CIS -->
+
+                    <div class="col">
+
+                        <div class="card text-center result-card">
+
+                            <div class="card-body">
+
+                                <small class="text-muted">
+                                    CIS
+                                </small>
+
+                                <h3 class="fw-bold mt-2">
+
+                                    {{ result.behaviour.CIS }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RES -->
+
+                    <div class="col">
+
+                        <div class="card text-center result-card">
+
+                            <div class="card-body">
+
+                                <small class="text-muted">
+                                    RES
+                                </small>
+
+                                <h3 class="fw-bold mt-2">
+
+                                    {{ result.behaviour.RES }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PES -->
+
+                    <div class="col">
+
+                        <div class="card text-center result-card">
+
+                            <div class="card-body">
+
+                                <small class="text-muted">
+                                    PES
+                                </small>
+
+                                <h3 class="fw-bold mt-2">
+
+                                    {{ result.behaviour.PES }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ==================================================
+                     CTI
+                ================================================== -->
+
+                <div class="card bg-light border-0 mb-4">
+
+                    <div class="card-body text-center">
+
+                        <small class="text-muted">
+                            CUSTOMER TRUST INDEX
+                        </small>
+
+                        <div class="display-3 fw-bold text-primary mt-2">
+
+                            {{ result.behaviour.CTI }}
+
+                        </div>
+
+                        <p class="mb-0 text-muted">
+
+                            Overall Customer Trust Score
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     ASPE
+                ================================================== -->
+
+                <div class="card border-0 bg-light mb-4">
+
+                    <div class="card-body">
+
+
+                        <h5 class="fw-bold">
+
+                            <i class="bi bi-shield-lock me-2"></i>
+
+                            Adaptive Seller Protection
+
+                        </h5>
+
+
+                        <div class="row mt-3">
+
+
+                            <!-- TRUST LEVEL -->
+
+                            <div class="col-md-4">
+
+                                <strong>
+                                    Trust Level
+                                </strong>
+
+                                <p class="trust-level mt-2">
+
+                                    {{ result.aspe.trust_level }}
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- RISK -->
+
+                            <div class="col-md-4">
+
+                                <strong>
+                                    Risk
+                                </strong>
+
+                                <p class="mt-2">
+
+                                    {{ result.aspe.risk }}
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- CTI -->
+
+                            <div class="col-md-4">
+
+                                <strong>
+                                    CTI
+                                </strong>
+
+                                <p class="mt-2">
+
+                                    {{ result.aspe.cti }}
+
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <h6 class="fw-bold">
+
+                            Recommended Actions
+
+                        </h6>
+
+
+                        {% for action in result.aspe.actions %}
+
+                        <div class="action-item">
+
+                            <i class="bi bi-check-circle-fill
+                                      text-success me-2"></i>
+
+                            {{ action }}
+
+                        </div>
+
+                        {% endfor %}
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     ENFORCEMENT POLICY
+                ================================================== -->
+
+                {% if enforcement_policy %}
+
+                <div class="card enforcement-card mb-4">
+
+                    <div class="card-body p-4">
+
+                        <h5 class="section-title">
+
+                            <i class="bi bi-lock-fill me-2"></i>
+
+                            Active Enforcement Policy
+
+                        </h5>
+
+                        <p class="text-muted">
+                            The following controls are currently applied
+                            to this customer in the TrustLens application.
+                        </p>
+
+
+                        <div class="row g-3">
+
+
+                            <!-- ACCOUNT STATUS -->
+
+                            <div class="col-md-4">
+
+                                <div class="policy-item">
+
+                                    <div class="policy-label">
+                                        Account Status
+                                    </div>
+
+                                    <div class="policy-value
+                                                {% if enforcement_policy.account_status == 'Frozen' %}
+                                                    blocked-value
+                                                {% else %}
+                                                    allowed-value
+                                                {% endif %}">
+
+                                        {% if enforcement_policy.account_status == "Frozen" %}
+                                            <i class="bi bi-lock-fill me-1"></i>
+                                        {% else %}
+                                            <i class="bi bi-check-circle-fill me-1"></i>
+                                        {% endif %}
+
+                                        {{ enforcement_policy.account_status }}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ORDERS -->
+
+                            <div class="col-md-4">
+
+                                <div class="policy-item">
+
+                                    <div class="policy-label">
+                                        New Orders
+                                    </div>
+
+                                    <div class="policy-value
+                                                {% if enforcement_policy.orders_enabled %}
+                                                    allowed-value
+                                                {% else %}
+                                                    blocked-value
+                                                {% endif %}">
+
+                                        {% if enforcement_policy.orders_enabled %}
+                                            <i class="bi bi-check-circle-fill me-1"></i>
+                                            Enabled
+                                        {% else %}
+                                            <i class="bi bi-x-circle-fill me-1"></i>
+                                            Blocked
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- RETURNS -->
+
+                            <div class="col-md-4">
+
+                                <div class="policy-item">
+
+                                    <div class="policy-label">
+                                        Returns
+                                    </div>
+
+                                    <div class="policy-value
+                                                {% if enforcement_policy.returns_enabled %}
+                                                    allowed-value
+                                                {% else %}
+                                                    blocked-value
+                                                {% endif %}">
+
+                                        {% if enforcement_policy.returns_enabled %}
+                                            <i class="bi bi-check-circle-fill me-1"></i>
+                                            Enabled
+                                        {% else %}
+                                            <i class="bi bi-x-circle-fill me-1"></i>
+                                            Restricted
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- COD -->
+
+                            <div class="col-md-4">
+
+                                <div class="policy-item">
+
+                                    <div class="policy-label">
+                                        Cash on Delivery
+                                    </div>
+
+                                    <div class="policy-value
+                                                {% if enforcement_policy.cod_enabled %}
+                                                    allowed-value
+                                                {% else %}
+                                                    blocked-value
+                                                {% endif %}">
+
+                                        {% if enforcement_policy.cod_enabled %}
+                                            <i class="bi bi-check-circle-fill me-1"></i>
+                                            Enabled
+                                        {% else %}
+                                            <i class="bi bi-x-circle-fill me-1"></i>
+                                            Disabled
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- HIGH VALUE PRODUCTS -->
+
+                            <div class="col-md-4">
+
+                                <div class="policy-item">
+
+                                    <div class="policy-label">
+                                        High-Value Products
+                                    </div>
+
+                                    <div class="policy-value
+                                                {% if enforcement_policy.high_value_products_enabled %}
+                                                    allowed-value
+                                                {% else %}
+                                                    blocked-value
+                                                {% endif %}">
+
+                                        {% if enforcement_policy.high_value_products_enabled %}
+                                            <i class="bi bi-check-circle-fill me-1"></i>
+                                            Visible
+                                        {% else %}
+                                            <i class="bi bi-eye-slash-fill me-1"></i>
+                                            Hidden
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- VERIFICATION -->
+
+                            <div class="col-md-4">
+
+                                <div class="policy-item">
+
+                                    <div class="policy-label">
+                                        Verification
+                                    </div>
+
+                                    <div class="policy-value
+                                                {% if enforcement_policy.verification_required %}
+                                                    verification-value
+                                                {% else %}
+                                                    allowed-value
+                                                {% endif %}">
+
+                                        {% if enforcement_policy.verification_required %}
+                                            <i class="bi bi-exclamation-circle-fill me-1"></i>
+                                            Required
+                                        {% else %}
+                                            <i class="bi bi-check-circle-fill me-1"></i>
+                                            Not Required
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- ==================================================
+                     SIMULATED CUSTOMER ACTIONS
+                ================================================== -->
+
+                <div class="card enforcement-card mb-4">
+
+                    <div class="card-body p-4">
+
+                        <h5 class="section-title">
+
+                            <i class="bi bi-lightning-charge-fill me-2"></i>
+
+                            Simulated Customer Actions
+
+                        </h5>
+
+                        <p class="text-muted mb-4">
+
+                            Test how the active TrustLens enforcement policy
+                            controls customer activities.
+
+                        </p>
+
+
+                        <div class="row g-3">
+
+
+                            <!-- ==================================================
+                                 ORDER
+                            ================================================== -->
+
+                            <div class="col-md-6">
+
+                                <div class="simulation-card p-4">
+
+                                    <div class="d-flex align-items-center mb-3">
+
+                                        <div class="simulation-icon me-3">
+
+                                            <i class="bi bi-cart-check"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <h6 class="fw-bold mb-1">
+                                                Place Order
+                                            </h6>
+
+                                            <small class="text-muted">
+                                                Test new-order permission
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <form class="simulation-form"
+                                          data-endpoint="{{ url_for('simulate_order') }}">
+
+                                        <input type="hidden"
+                                               name="customer_id"
+                                               value="{{ customer_id }}">
+
+                                        <button type="submit"
+                                                class="btn btn-primary w-100">
+
+                                            <i class="bi bi-cart-plus me-2"></i>
+
+                                            Simulate Order
+
+                                        </button>
+
+                                    </form>
+
+
+                                    <div class="simulation-result"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ==================================================
+                                 COD
+                            ================================================== -->
+
+                            <div class="col-md-6">
+
+                                <div class="simulation-card p-4">
+
+                                    <div class="d-flex align-items-center mb-3">
+
+                                        <div class="simulation-icon me-3">
+
+                                            <i class="bi bi-cash-coin"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <h6 class="fw-bold mb-1">
+                                                Cash on Delivery
+                                            </h6>
+
+                                            <small class="text-muted">
+                                                Test COD permission
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <form class="simulation-form"
+                                          data-endpoint="{{ url_for('simulate_cod') }}">
+
+                                        <input type="hidden"
+                                               name="customer_id"
+                                               value="{{ customer_id }}">
+
+                                        <button type="submit"
+                                                class="btn btn-primary w-100">
+
+                                            <i class="bi bi-cash-stack me-2"></i>
+
+                                            Simulate COD
+
+                                        </button>
+
+                                    </form>
+
+
+                                    <div class="simulation-result"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ==================================================
+                                 RETURN
+                            ================================================== -->
+
+                            <div class="col-md-6">
+
+                                <div class="simulation-card p-4">
+
+                                    <div class="d-flex align-items-center mb-3">
+
+                                        <div class="simulation-icon me-3">
+
+                                            <i class="bi bi-arrow-return-left"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <h6 class="fw-bold mb-1">
+                                                Return Request
+                                            </h6>
+
+                                            <small class="text-muted">
+                                                Test return permission
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <form class="simulation-form"
+                                          data-endpoint="{{ url_for('simulate_return') }}">
+
+                                        <input type="hidden"
+                                               name="customer_id"
+                                               value="{{ customer_id }}">
+
+                                        <button type="submit"
+                                                class="btn btn-primary w-100">
+
+                                            <i class="bi bi-arrow-counterclockwise me-2"></i>
+
+                                            Simulate Return
+
+                                        </button>
+
+                                    </form>
+
+
+                                    <div class="simulation-result"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ==================================================
+                                 HIGH VALUE
+                            ================================================== -->
+
+                            <div class="col-md-6">
+
+                                <div class="simulation-card p-4">
+
+                                    <div class="d-flex align-items-center mb-3">
+
+                                        <div class="simulation-icon me-3">
+
+                                            <i class="bi bi-gem"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <h6 class="fw-bold mb-1">
+                                                High-Value Product
+                                            </h6>
+
+                                            <small class="text-muted">
+                                                Test premium product access
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <form class="simulation-form"
+                                          data-endpoint="{{ url_for('simulate_high_value') }}">
+
+                                        <input type="hidden"
+                                               name="customer_id"
+                                               value="{{ customer_id }}">
+
+                                        <button type="submit"
+                                                class="btn btn-primary w-100">
+
+                                            <i class="bi bi-shield-lock me-2"></i>
+
+                                            Simulate Access
+
+                                        </button>
+
+                                    </form>
+
+
+                                    <div class="simulation-result"></div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- Bootstrap JS -->
+
+    <script
+        src="{{ url_for(
+            'static',
+            filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js'
+        ) }}">
+    </script>
+
+
+    <!-- ==================================================
+         SIMULATED ACTION JAVASCRIPT
+    ================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const forms = document.querySelectorAll(
+                    ".simulation-form"
+                );
+
+
+                forms.forEach(
+                    function (form) {
+
+                        form.addEventListener(
+                            "submit",
+                            async function (event) {
+
+                                event.preventDefault();
+
+
+                                const button = form.querySelector(
+                                    "button"
+                                );
+
+                                const resultBox =
+                                    form.parentElement.querySelector(
+                                        ".simulation-result"
+                                    );
+
+
+                                const originalButtonText =
+                                    button.innerHTML;
+
+
+                                button.disabled = true;
+
+                                button.innerHTML =
+                                    '<span class="spinner-border spinner-border-sm me-2"></span>Checking...';
+
+
+                                resultBox.className =
+                                    "simulation-result";
+
+                                resultBox.innerHTML = "";
+
+
+                                try {
+
+                                    const formData =
+                                        new FormData(form);
+
+
+                                    const response =
+                                        await fetch(
+                                            form.dataset.endpoint,
+                                            {
+                                                method: "POST",
+                                                body: formData
+                                            }
+                                        );
+
+
+                                    const data =
+                                        await response.json();
+
+
+                                    if (data.status === "allowed") {
+
+                                        resultBox.classList.add(
+                                            "result-allowed"
+                                        );
+
+                                        resultBox.innerHTML =
+                                            '<i class="bi bi-check-circle-fill me-2"></i>' +
+                                            "<strong>ALLOWED</strong><br>" +
+                                            data.message;
+
+                                    }
+
+                                    else if (
+                                        data.status ===
+                                        "blocked"
+                                    ) {
+
+                                        resultBox.classList.add(
+                                            "result-blocked"
+                                        );
+
+                                        resultBox.innerHTML =
+                                            '<i class="bi bi-x-circle-fill me-2"></i>' +
+                                            "<strong>BLOCKED</strong><br>" +
+                                            data.message;
+
+                                    }
+
+                                    else if (
+                                        data.status ===
+                                        "verification_required"
+                                    ) {
+
+                                        resultBox.classList.add(
+                                            "result-verification"
+                                        );
+
+                                        resultBox.innerHTML =
+                                            '<i class="bi bi-exclamation-circle-fill me-2"></i>' +
+                                            "<strong>VERIFICATION REQUIRED</strong><br>" +
+                                            data.message;
+
+                                    }
+
+                                    else {
+
+                                        resultBox.classList.add(
+                                            "result-error"
+                                        );
+
+                                        resultBox.innerHTML =
+                                            '<i class="bi bi-exclamation-triangle-fill me-2"></i>' +
+                                            "<strong>ERROR</strong><br>" +
+                                            (
+                                                data.message ||
+                                                "Unable to process action."
+                                            );
+
+                                    }
+
+
+                                }
+
+                                catch (error) {
+
+                                    console.error(
+                                        error
+                                    );
+
+
+                                    resultBox.classList.add(
+                                        "result-error"
+                                    );
+
+                                    resultBox.innerHTML =
+                                        '<i class="bi bi-exclamation-triangle-fill me-2"></i>' +
+                                        "<strong>ERROR</strong><br>" +
+                                        "Unable to communicate with the enforcement service.";
+
+                                }
+
+
+                                finally {
+
+                                    button.disabled = false;
+
+                                    button.innerHTML =
+                                        originalButtonText;
+
+                                }
+
+                            }
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

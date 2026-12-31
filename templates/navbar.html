@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TrustLens AI</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css') }}">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='bootstrap-icons/font/bootstrap-icons.css') }}">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+
+            top: 0;
+
+            width: 270px;
+
+            height: 100vh;
+
+            background: #ffffff;
+
+            border-right: 1px solid #ececec;
+
+            display: flex;
+
+            flex-direction: column;
+
+            padding: 25px 18px;
+
+            z-index: 999;
+
+        }
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 35px;
+
+        }
+
+        .brand-icon {
+
+            width: 48px;
+
+            height: 48px;
+
+            border-radius: 14px;
+
+            background: linear-gradient(
+                135deg,
+                #FF8A65,
+                #FF6A6A
+            );
+
+            color: #fff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 22px;
+
+        }
+
+        .brand h5 {
+
+            margin: 0;
+
+            font-weight: 700;
+
+            color: #222;
+
+        }
+
+        .brand small {
+
+            color: #888;
+
+        }
+
+        .menu-title {
+
+            font-size: 12px;
+
+            color: #999;
+
+            margin-bottom: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+        }
+
+        .sidebar ul {
+
+            list-style: none;
+
+            padding: 0;
+
+        }
+
+        .sidebar ul li {
+
+            margin-bottom: 8px;
+
+        }
+
+        .sidebar ul li a {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            text-decoration: none;
+
+            color: #555;
+
+            padding: 12px 16px;
+
+            border-radius: 12px;
+
+            transition: .3s;
+
+            font-weight: 500;
+
+        }
+
+        .sidebar ul li a i {
+
+            font-size: 18px;
+
+        }
+
+        /* Hover effect */
+
+        .sidebar ul li a:hover {
+
+            background: #FFF2EC;
+
+            color: #FF6A6A;
+
+        }
+
+        /* Active page */
+
+        .sidebar ul li a.active {
+
+            background: linear-gradient(
+                90deg,
+                #FFE8DD,
+                #FFF7F4
+            );
+
+            color: #FF6A6A;
+
+            font-weight: 600;
+
+        }
+
+        .model-card {
+
+            margin-top: auto;
+
+            background: #FFF8F5;
+
+            border: 1px solid #FFD8CC;
+
+            border-radius: 16px;
+
+            padding: 18px;
+
+        }
+
+        .model-card h6 {
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+
+            color: #333;
+
+        }
+
+        .model-card p {
+
+            color: #777;
+
+            font-size: 13px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .deploy-btn {
+
+            width: 100%;
+
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 11px;
+
+            background: linear-gradient(
+                135deg,
+                #FF8A65,
+                #FF6A6A
+            );
+
+            color: #fff;
+
+            font-weight: 600;
+
+            transition: .3s;
+
+        }
+
+        .deploy-btn:hover {
+
+            transform: translateY(-2px);
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <!-- ================= BRAND ================= -->
+
+    <div class="brand">
+
+        <div class="brand-icon">
+
+            <i class="bi bi-shield-check"></i>
+
+        </div>
+
+        <div>
+
+            <h5>TrustLens AI</h5>
+
+            <small>Seller Console</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MENU TITLE ================= -->
+
+    <div class="menu-title">
+
+        Main Menu
+
+    </div>
+
+
+    <!-- ================= SIDEBAR MENU ================= -->
+
+    <ul>
+
+
+        <!-- DASHBOARD -->
+
+        <li>
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="{% if request.endpoint == 'dashboard' %}active{% endif %}"
+            >
+
+                <i class="bi bi-grid-fill"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+
+        <!-- CUSTOMER ANALYSIS -->
+
+        <li>
+
+            <a
+                href="{{ url_for('customer_analysis') }}"
+                class="{% if request.endpoint == 'customer_analysis' or request.endpoint == 'analyze_customer' %}active{% endif %}"
+            >
+
+                <i class="bi bi-person-check-fill"></i>
+
+                Customer Analysis
+
+            </a>
+
+        </li>
+
+
+        <!-- BEHAVIOUR ANALYTICS -->
+
+        <li>
+
+            <a
+                href="{{ url_for('behaviour_analytics') }}"
+                class="{% if request.endpoint == 'behaviour_analytics' %}active{% endif %}"
+            >
+
+                <i class="bi bi-bar-chart-line-fill"></i>
+
+                Behaviour Analytics
+
+            </a>
+
+        </li>
+
+
+        <!-- SELLER PROTECTION -->
+
+        <li>
+
+            <a
+                href="{{ url_for('seller_protection') }}"
+                class="{% if request.endpoint == 'seller_protection' %}active{% endif %}"
+            >
+
+                <i class="bi bi-shield-lock-fill"></i>
+
+                Seller Protection
+
+            </a>
+
+        </li>
+
+
+        <!-- REPORTS -->
+
+        <li>
+
+            <a
+                href="{{ url_for('reports') }}"
+                class="{% if request.endpoint == 'reports' %}active{% endif %}"
+            >
+
+                <i class="bi bi-file-earmark-bar-graph-fill"></i>
+
+                Reports
+
+            </a>
+
+        </li>
+
+
+    </ul>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js') }}">
+</script>
+
+
+</body>
+
+</html>

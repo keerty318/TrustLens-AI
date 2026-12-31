@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reports - TrustLens AI</title>
+
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- Bootstrap Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <style>
+
+        body {
+            background: #f8f9fb;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1f2937;
+        }
+
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+
+        .page-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+
+        .page-subtitle {
+            color: #6b7280;
+            margin: 0;
+        }
+
+
+        .customer-banner {
+            background: white;
+            border-radius: 15px;
+            padding: 20px 24px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+            border-left: 5px solid #ff7a00;
+        }
+
+
+        .customer-banner h5 {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+
+        .customer-details {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+
+        .metric-card {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            height: 100%;
+        }
+
+
+        .metric-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #fff1e6;
+            color: #ff7a00;
+
+            font-size: 21px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .metric-title {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+
+        .metric-value {
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+
+            margin-top: 25px;
+        }
+
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+
+        .score-row {
+            margin-bottom: 18px;
+        }
+
+
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+
+            margin-bottom: 7px;
+
+            font-size: 14px;
+        }
+
+
+        .score-name {
+            font-weight: 600;
+        }
+
+
+        .score-value {
+            font-weight: 700;
+            color: #ff7a00;
+        }
+
+
+        .progress {
+            height: 9px;
+            border-radius: 20px;
+            background: #edf0f3;
+        }
+
+
+        .progress-bar {
+            background: #ff7a00;
+            border-radius: 20px;
+        }
+
+
+        .cti-box {
+            text-align: center;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            background: #fff7f0;
+        }
+
+
+        .cti-number {
+            font-size: 50px;
+            font-weight: 800;
+
+            color: #ff7a00;
+
+            line-height: 1;
+        }
+
+
+        .cti-label {
+            margin-top: 10px;
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        .trust-badge {
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border-radius: 20px;
+
+            background: #fff1e6;
+
+            color: #ff7a00;
+
+            font-weight: 700;
+
+            font-size: 14px;
+        }
+
+
+        .risk-badge {
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border-radius: 20px;
+
+            font-weight: 700;
+
+            font-size: 14px;
+        }
+
+
+        .risk-normal {
+            background: #e8f7ee;
+            color: #198754;
+        }
+
+
+        .risk-high {
+            background: #fdeaea;
+            color: #dc3545;
+        }
+
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+
+        .info-table th {
+            width: 40%;
+
+            color: #6b7280;
+
+            font-weight: 500;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #eee;
+        }
+
+
+        .info-table td {
+            font-weight: 600;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #eee;
+        }
+
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+
+        .history-table th {
+            background: #f8f9fb;
+
+            padding: 13px;
+
+            font-size: 13px;
+
+            color: #6b7280;
+
+            text-align: left;
+        }
+
+
+        .history-table td {
+            padding: 14px 13px;
+
+            border-bottom: 1px solid #eee;
+
+            font-size: 14px;
+        }
+
+
+        .history-table tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        .date-text {
+            color: #6b7280;
+        }
+
+
+        .action-list {
+            padding-left: 0;
+
+            list-style: none;
+
+            margin-bottom: 0;
+        }
+
+
+        .action-list li {
+            padding: 12px 0;
+
+            border-bottom: 1px solid #eee;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+        }
+
+
+        .action-list li:last-child {
+            border-bottom: none;
+        }
+
+
+        .action-list i {
+            color: #ff7a00;
+
+            margin-top: 2px;
+        }
+
+
+        .report-footer {
+            margin-top: 25px;
+
+            color: #9ca3af;
+
+            font-size: 12px;
+
+            text-align: right;
+        }
+
+
+        .empty-state {
+            text-align: center;
+
+            padding: 70px 20px;
+        }
+
+
+        .empty-state i {
+            font-size: 55px;
+
+            color: #ff7a00;
+
+            margin-bottom: 20px;
+        }
+
+
+        .empty-state h4 {
+            font-weight: 700;
+        }
+
+
+        .empty-state p {
+            color: #6b7280;
+
+            margin-bottom: 20px;
+        }
+
+
+        .btn-orange {
+            background: #ff7a00;
+
+            border-color: #ff7a00;
+
+            color: white;
+
+            border-radius: 8px;
+
+            padding: 10px 18px;
+
+            font-weight: 600;
+        }
+
+
+        .btn-orange:hover {
+            background: #e96d00;
+
+            border-color: #e96d00;
+
+            color: white;
+        }
+
+
+        @media (max-width: 992px) {
+
+            .main-content {
+                margin-left: 0;
+
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    {% include 'navbar.html' %}
+
+
+
+    <div class="main-content">
+
+
+        <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1 class="page-title">
+                    Reports
+                </h1>
+
+
+                <p class="page-subtitle">
+                    Customer trust assessment and behavioural intelligence report
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <button
+                    class="btn btn-orange"
+                    onclick="window.print()"
+                >
+
+                    <i class="bi bi-printer"></i>
+
+                    Print Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================================
+             ERROR
+        ====================================================== -->
+
+        {% if error %}
+
+        <div class="alert alert-danger">
+
+            <i class="bi bi-exclamation-triangle"></i>
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =====================================================
+             NO ASSESSMENT
+        ====================================================== -->
+
+        {% if not assessment %}
+
+
+        <div class="section-card">
+
+            <div class="empty-state">
+
+
+                <i class="bi bi-file-earmark-bar-graph"></i>
+
+
+                <h4>
+                    No Assessment Available
+                </h4>
+
+
+                <p>
+                    Please select a customer and run a TrustLens AI
+                    assessment before viewing the report.
+                </p>
+
+
+                <a
+                    href="{{ url_for('customer_analysis') }}"
+                    class="btn btn-orange"
+                >
+
+                    <i class="bi bi-person-search"></i>
+
+                    Go to Customer Analysis
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+
+
+        <!-- =====================================================
+             SELECTED CUSTOMER
+        ====================================================== -->
+
+        <div class="customer-banner">
+
+
+            <h5>
+
+                <i class="bi bi-person-circle"></i>
+
+                {{ assessment.customer_name }}
+
+            </h5>
+
+
+            <div class="customer-details">
+
+
+                Customer ID:
+
+                <strong>
+                    {{ assessment.customer_id }}
+                </strong>
+
+
+                &nbsp; | &nbsp;
+
+
+                Segment:
+
+                <strong>
+                    {{ assessment.customer_segment or 'N/A' }}
+                </strong>
+
+
+                &nbsp; | &nbsp;
+
+
+                Platform:
+
+                <strong>
+                    {{ assessment.platform or 'N/A' }}
+                </strong>
+
+
+                &nbsp; | &nbsp;
+
+
+                Orders:
+
+                <strong>
+                    {{ order_count }}
+                </strong>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================================
+             SUMMARY METRICS
+        ====================================================== -->
+
+        <div class="row g-4">
+
+
+            <!-- CTI -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="metric-card">
+
+
+                    <div class="metric-icon">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+
+                    <div class="metric-title">
+                        Customer Trust Index
+                    </div>
+
+
+                    <div class="metric-value">
+
+
+                        {% if assessment.cti is not none %}
+
+                            {% set cti_value = assessment.cti|float %}
+
+
+                            {% if cti_value <= 1 %}
+
+                                {{ "%.2f"|format(cti_value * 100) }}%
+
+                            {% else %}
+
+                                {{ "%.2f"|format(cti_value) }}%
+
+                            {% endif %}
+
+
+                        {% else %}
+
+                            0%
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Trust Level -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="metric-card">
+
+
+                    <div class="metric-icon">
+
+                        <i class="bi bi-award"></i>
+
+                    </div>
+
+
+                    <div class="metric-title">
+                        Trust Level
+                    </div>
+
+
+                    <div class="metric-value">
+
+                        {{ assessment.trust_level or 'N/A' }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Behaviour Risk -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="metric-card">
+
+
+                    <div class="metric-icon">
+
+                        <i class="bi bi-activity"></i>
+
+                    </div>
+
+
+                    <div class="metric-title">
+                        Behaviour Risk
+                    </div>
+
+
+                    <div class="metric-value">
+
+
+                        {% if assessment.anomaly_prediction == 'High Risk' %}
+
+                            <span class="risk-badge risk-high">
+                                High Risk
+                            </span>
+
+                        {% else %}
+
+                            <span class="risk-badge risk-normal">
+                                Normal
+                            </span>
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Assessment ID -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="metric-card">
+
+
+                    <div class="metric-icon">
+
+                        <i class="bi bi-file-earmark-check"></i>
+
+                    </div>
+
+
+                    <div class="metric-title">
+                        Assessment ID
+                    </div>
+
+
+                    <div class="metric-value">
+
+                        #{{ assessment.assessment_id }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================================
+             CTI + BEHAVIOURAL SCORES
+        ====================================================== -->
+
+        <div class="row g-4">
+
+
+            <!-- Overall Trust -->
+
+            <div class="col-lg-4">
+
+                <div class="section-card">
+
+
+                    <div class="section-title">
+                        Overall Trust Score
+                    </div>
+
+
+                    <div class="cti-box">
+
+
+                        <div class="cti-number">
+
+
+                            {% if assessment.cti is not none %}
+
+                                {% set cti_value = assessment.cti|float %}
+
+
+                                {% if cti_value <= 1 %}
+
+                                    {{ "%.1f"|format(cti_value * 100) }}
+
+                                {% else %}
+
+                                    {{ "%.1f"|format(cti_value) }}
+
+                                {% endif %}
+
+
+                            {% else %}
+
+                                0
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                        <div class="cti-label">
+                            Customer Trust Index / 100
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="text-center mt-4">
+
+
+                        <span class="trust-badge">
+
+                            {{ assessment.trust_level or 'N/A' }}
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Behaviour Scores -->
+
+            <div class="col-lg-8">
+
+                <div class="section-card">
+
+
+                    <div class="section-title">
+                        Behavioural Score Breakdown
+                    </div>
+
+
+
+                    <!-- RBS -->
+
+                    <div class="score-row">
+
+
+                        <div class="score-header">
+
+                            <span class="score-name">
+                                RBS — Reliability Behaviour Score
+                            </span>
+
+
+                            <span class="score-value">
+
+                                {{ "%.2f"|format(assessment.rbs|float) }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress">
+
+
+                            <div
+                                class="progress-bar"
+                                role="progressbar"
+                                style="width: {{ (assessment.rbs|float * 100) if assessment.rbs|float <= 1 else assessment.rbs|float }}%;"
+                            ></div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- AIS -->
+
+                    <div class="score-row">
+
+
+                        <div class="score-header">
+
+                            <span class="score-name">
+                                AIS — Activity Intensity Score
+                            </span>
+
+
+                            <span class="score-value">
+
+                                {{ "%.2f"|format(assessment.ais|float) }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress">
+
+
+                            <div
+                                class="progress-bar"
+                                role="progressbar"
+                                style="width: {{ (assessment.ais|float * 100) if assessment.ais|float <= 1 else assessment.ais|float }}%;"
+                            ></div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- CIS -->
+
+                    <div class="score-row">
+
+
+                        <div class="score-header">
+
+                            <span class="score-name">
+                                CIS — Consistency Integrity Score
+                            </span>
+
+
+                            <span class="score-value">
+
+                                {{ "%.2f"|format(assessment.cis|float) }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress">
+
+
+                            <div
+                                class="progress-bar"
+                                role="progressbar"
+                                style="width: {{ (assessment.cis|float * 100) if assessment.cis|float <= 1 else assessment.cis|float }}%;"
+                            ></div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- RES -->
+
+                    <div class="score-row">
+
+
+                        <div class="score-header">
+
+                            <span class="score-name">
+                                RES — Return & Engagement Score
+                            </span>
+
+
+                            <span class="score-value">
+
+                                {{ "%.2f"|format(assessment.res|float) }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress">
+
+
+                            <div
+                                class="progress-bar"
+                                role="progressbar"
+                                style="width: {{ (assessment.res|float * 100) if assessment.res|float <= 1 else assessment.res|float }}%;"
+                            ></div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PES -->
+
+                    <div class="score-row">
+
+
+                        <div class="score-header">
+
+                            <span class="score-name">
+                                PES — Payment & Economic Score
+                            </span>
+
+
+                            <span class="score-value">
+
+                                {{ "%.2f"|format(assessment.pes|float) }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress">
+
+
+                            <div
+                                class="progress-bar"
+                                role="progressbar"
+                                style="width: {{ (assessment.pes|float * 100) if assessment.pes|float <= 1 else assessment.pes|float }}%;"
+                            ></div>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================================
+             CUSTOMER INFORMATION
+        ====================================================== -->
+
+        <div class="row g-4">
+
+
+            <!-- Customer Information -->
+
+            <div class="col-lg-6">
+
+                <div class="section-card">
+
+
+                    <div class="section-title">
+                        Customer Information
+                    </div>
+
+
+                    <table class="info-table">
+
+
+                        <tr>
+
+                            <th>
+                                Customer ID
+                            </th>
+
+                            <td>
+                                {{ assessment.customer_id }}
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <th>
+                                Customer Name
+                            </th>
+
+                            <td>
+                                {{ assessment.customer_name }}
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <th>
+                                Customer Segment
+                            </th>
+
+                            <td>
+                                {{ assessment.customer_segment or 'N/A' }}
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <th>
+                                Platform
+                            </th>
+
+                            <td>
+                                {{ assessment.platform or 'N/A' }}
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <th>
+                                Total Orders
+                            </th>
+
+                            <td>
+                                {{ order_count }}
+                            </td>
+
+                        </tr>
+
+
+                    </table>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Assessment Information -->
+
+            <div class="col-lg-6">
+
+                <div class="section-card">
+
+
+                    <div class="section-title">
+                        Assessment Information
+                    </div>
+
+
+                    <table class="info-table">
+
+
+                        <tr>
+
+                            <th>
+                                Assessment ID
+                            </th>
+
+                            <td>
+                                #{{ assessment.assessment_id }}
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <th>
+                                Assessment Date
+                            </th>
+
+                            <td>
+
+
+                                {% if assessment.assessment_date %}
+
+                                    {{ assessment.assessment_date.strftime('%d %b %Y, %I:%M %p') }}
+
+                                {% else %}
+
+                                    N/A
+
+                                {% endif %}
+
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <th>
+                                Behaviour Prediction
+                            </th>
+
+
+                            <td>
+
+
+                                {% if assessment.anomaly_prediction == 'High Risk' %}
+
+                                    <span class="risk-badge risk-high">
+                                        High Risk
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="risk-badge risk-normal">
+                                        Normal
+                                    </span>
+
+                                {% endif %}
+
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <th>
+                                Model Version
+                            </th>
+
+                            <td>
+                                {{ assessment.model_version or 'N/A' }}
+                            </td>
+
+                        </tr>
+
+
+                    </table>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================================
+             ASPE RECOMMENDATION
+        ====================================================== -->
+
+        <div class="section-card">
+
+
+            <div class="section-title">
+                Seller Protection Recommendation
+            </div>
+
+
+            <ul class="action-list">
+
+
+                {% if assessment.recommended_action %}
+
+
+                    {% for action in assessment.recommended_action.split('\n') %}
+
+
+                        {% if action.strip() %}
+
+
+                            <li>
+
+
+                                <i class="bi bi-check-circle-fill"></i>
+
+
+                                <span>
+                                    {{ action.strip() }}
+                                </span>
+
+
+                            </li>
+
+
+                        {% endif %}
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <li>
+
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+
+                        <span>
+                            No additional protection action is currently required.
+                        </span>
+
+
+                    </li>
+
+
+                {% endif %}
+
+
+            </ul>
+
+
+        </div>
+
+
+
+        <!-- =====================================================
+             CUSTOMER TRUST HISTORY
+             
+             IMPORTANT:
+             Only customers with MORE THAN ONE ORDER
+             will see this section.
+        ====================================================== -->
+
+        {% if order_count > 1 and history|length > 1 %}
+
+
+        <div class="section-card">
+
+
+            <div class="section-title">
+                Customer Trust History
+            </div>
+
+
+            <!-- FIXED HEIGHT CHART CONTAINER -->
+            <!-- Inline CSS intentionally used here -->
+
+            <div
+                style="
+                    position: relative;
+                    width: 100%;
+                    height: 280px;
+                    min-height: 280px;
+                    max-height: 280px;
+                "
+            >
+
+
+                <canvas
+                    id="ctiHistoryChart"
+                    style="
+                        display: block;
+                        width: 100% !important;
+                        height: 280px !important;
+                        max-height: 280px !important;
+                    "
+                ></canvas>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+
+        <!-- =====================================================
+             ASSESSMENT HISTORY
+             
+             Only shown when customer has MORE THAN ONE ORDER
+             AND more than one assessment record.
+        ====================================================== -->
+
+        {% if order_count > 1 and history|length > 1 %}
+
+
+        <div class="section-card">
+
+
+            <div class="section-title">
+                Assessment History
+            </div>
+
+
+            <div class="table-responsive">
+
+
+                <table class="history-table">
+
+
+                    <thead>
+
+
+                        <tr>
+
+                            <th>
+                                Assessment
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                CTI
+                            </th>
+
+                            <th>
+                                Trust Level
+                            </th>
+
+                            <th>
+                                Behaviour Risk
+                            </th>
+
+                        </tr>
+
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for row in history %}
+
+
+                        <tr>
+
+
+                            <td>
+
+                                #{{ row.assessment_id }}
+
+                            </td>
+
+
+                            <td class="date-text">
+
+
+                                {% if row.assessment_date %}
+
+                                    {{ row.assessment_date.strftime('%d %b %Y, %I:%M %p') }}
+
+                                {% else %}
+
+                                    N/A
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                {% if row.cti is not none %}
+
+
+                                    {% set history_cti = row.cti|float %}
+
+
+                                    {% if history_cti <= 1 %}
+
+                                        {{ "%.2f"|format(history_cti * 100) }}%
+
+                                    {% else %}
+
+                                        {{ "%.2f"|format(history_cti) }}%
+
+                                    {% endif %}
+
+
+                                {% else %}
+
+                                    0%
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="trust-badge">
+
+                                    {{ row.trust_level or 'N/A' }}
+
+                                </span>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                {% if row.anomaly_prediction == 'High Risk' %}
+
+
+                                    <span class="risk-badge risk-high">
+                                        High Risk
+                                    </span>
+
+
+                                {% else %}
+
+
+                                    <span class="risk-badge risk-normal">
+                                        Normal
+                                    </span>
+
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+
+        <!-- =====================================================
+             FOOTER
+        ====================================================== -->
+
+        <div class="report-footer">
+
+            TrustLens AI
+            &nbsp; | &nbsp;
+            Multi-Factor Behavioral Customer Trust Index Framework
+
+        </div>
+
+
+
+        {% endif %}
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         CHART JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        const chartLabels =
+            {{ chart_labels | default([]) | tojson }};
+
+
+        const chartValues =
+            {{ chart_values | default([]) | tojson }};
+
+
+
+        const chartCanvas =
+            document.getElementById(
+                "ctiHistoryChart"
+            );
+
+
+
+        if (
+            chartCanvas &&
+            chartLabels.length > 1 &&
+            chartValues.length > 1
+        ) {
+
+
+            new Chart(
+
+                chartCanvas,
+
+                {
+
+                    type: "line",
+
+
+                    data: {
+
+                        labels: chartLabels,
+
+
+                        datasets: [
+
+                            {
+
+                                label:
+                                    "Customer Trust Index",
+
+
+                                data:
+                                    chartValues,
+
+
+                                borderWidth: 3,
+
+
+                                tension: 0.35,
+
+
+                                fill: false,
+
+
+                                pointRadius: 4,
+
+
+                                pointHoverRadius: 6
+
+                            }
+
+                        ]
+
+                    },
+
+
+                    options: {
+
+                        responsive: true,
+
+
+                        /*
+                         * IMPORTANT:
+                         * Do NOT let Chart.js calculate
+                         * a huge aspect-ratio height.
+                         */
+
+                        maintainAspectRatio: false,
+
+
+                        animation: {
+
+                            duration: 500
+
+                        },
+
+
+                        scales: {
+
+                            y: {
+
+                                min: 0,
+
+                                max: 100,
+
+
+                                ticks: {
+
+                                    callback:
+                                        function(value) {
+
+                                            return value + "%";
+
+                                        }
+
+                                }
+
+                            }
+
+                        },
+
+
+                        plugins: {
+
+                            legend: {
+
+                                display: true
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

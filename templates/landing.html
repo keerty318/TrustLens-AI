@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Lens</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css') }}">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg py-3">
+
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center" href="#">
+
+                <div class="logo-circle">
+
+                    <i class="bi bi-shield-check"></i>
+
+                </div>
+
+                <div class="ms-2">
+
+                    <h5 class="mb-0 fw-bold">TrustLens AI</h5>
+
+                    <small>Seller Protection Platform</small>
+
+                </div>
+
+            </a>
+
+            <button class="navbar-toggler"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                id="navbarMenu">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#features">
+
+                            Features
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#workflow">
+
+                            Workflow
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#dashboard">
+
+                            Dashboard
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+                <div>
+
+                    <a href="/login" class="btn btn-light me-2">
+
+                        Login
+
+                    </a>
+
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+
+                        Launch Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+
+                    <span class="hero-badge">
+
+                        <i class="bi bi-stars"></i>
+
+                        AI Powered Customer Trust Intelligence
+
+                    </span>
+
+                    <h1>
+
+                        Behavioural Trust
+
+                        <span>
+
+                            Assessment
+
+                        </span>
+
+                        for Modern E-Commerce
+
+                    </h1>
+
+                    <p>
+
+                        Analyze customer behaviour, generate Customer Trust Index (CTI),
+                        identify behavioural risks and recommend adaptive seller protection
+                        strategies through an intelligent enterprise dashboard.
+
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#" class="btn btn-primary btn-lg">
+
+                            Get Started
+
+                        </a>
+
+                        <a href="#dashboard"
+                            class="btn btn-outline-dark btn-lg">
+
+                            View Dashboard
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6 text-center">
+
+                    <img src="{{ url_for('static', filename='images/hero_sec.png') }}"
+                        class="img-fluid dashboard-preview"
+                        alt="Dashboard">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-3">
+
+                    <div class="stat-card">
+
+                        <h2>150K+</h2>
+
+                        <p>Customers Analysed</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <div class="stat-card">
+
+                        <h2>96%</h2>
+
+                        <p>Assessment Accuracy</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <div class="stat-card">
+
+                        <h2>18</h2>
+
+                        <p>Behaviour Signals</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <div class="stat-card">
+
+                        <h2>6</h2>
+
+                        <p>Protection Policies</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features py-5" id="features">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2>
+
+                    Powerful Features
+
+                </h2>
+
+                <p>
+
+                    Enterprise-grade customer trust intelligence platform.
+
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+
+                    <div class="feature-card">
+
+                        <i class="bi bi-graph-up-arrow"></i>
+
+                        <h5>Behaviour Analytics</h5>
+
+                        <p>
+
+                            Analyze behavioural patterns using multiple trust indicators.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="feature-card">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        <h5>Customer Trust Index</h5>
+
+                        <p>
+
+                            Generate a comprehensive CTI score for every customer.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="feature-card">
+
+                        <i class="bi bi-cpu"></i>
+
+                        <h5>Adaptive Protection</h5>
+
+                        <p>
+
+                            Intelligent recommendations to safeguard sellers.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="feature-card">
+
+                        <i class="bi bi-speedometer2"></i>
+
+                        <h5>Enterprise Dashboard</h5>
+
+                        <p>
+
+                            Premium analytics dashboard with live behavioural insights.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="feature-card">
+
+                        <i class="bi bi-bar-chart-line"></i>
+
+                        <h5>Risk Intelligence</h5>
+
+                        <p>
+
+                            Understand customer behaviour before business loss occurs.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="feature-card">
+
+                        <i class="bi bi-file-earmark-bar-graph"></i>
+
+                        <h5>Reports</h5>
+
+                        <p>
+
+                            Generate trust reports and behavioural summaries.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= WORKFLOW ================= -->
+
+    <section class="workflow py-5" id="workflow">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2>
+
+                    How TrustLens AI Works
+
+                </h2>
+
+            </div>
+
+            <div class="row text-center">
+
+                <div class="col-md-3">
+
+                    <div class="step">
+
+                        <div class="step-number">1</div>
+
+                        <h5>Customer Activity</h5>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="step">
+
+                        <div class="step-number">2</div>
+
+                        <h5>Behaviour Analysis</h5>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="step">
+
+                        <div class="step-number">3</div>
+
+                        <h5>Trust Index</h5>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="step">
+
+                        <div class="step-number">4</div>
+
+                        <h5>Seller Protection</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= DASHBOARD PREVIEW ================= -->
+
+    <section class="dashboard-section py-5" id="dashboard">
+
+        <div class="container text-center">
+
+            <h2 class="mb-4">
+
+                Enterprise Dashboard Preview
+
+            </h2>
+
+            <img src="{{ url_for('static', filename='images/img1.png') }}"
+                class="img-fluid dashboard-image"
+                alt="Dashboard Preview">
+
+        </div>
+
+    </section>
+
+    <!-- ================= CTA ================= -->
+
+    <section class="cta">
+
+        <div class="container text-center">
+
+            <h2>
+
+                Ready to Build Customer Trust?
+
+            </h2>
+
+            <p>
+
+                Experience enterprise-grade behavioural trust assessment.
+
+            </p>
+
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+
+                Launch Dashboard
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+    <div class="container text-center">
+
+        <h5>TrustLens AI</h5>
+
+        <p>
+            Behavioural Analytics for Smarter Seller Decisions.
+        </p>
+
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <span>•</span>
+            <a href="#">Terms</a>
+            <span>•</span>
+            <a href="#">Contact</a>
+        </div>
+
+        <small>
+            © 2026 TrustLens AI. All rights reserved.
+        </small>
+
+    </div>
+</footer>
+    
+<!-- Bootstrap JS -->
+<script src="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js') }}"></script>
+
+<!-- Your JS -->
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

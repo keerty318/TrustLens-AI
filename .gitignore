@@ -1,0 +1,28 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Private configuration
+.env
+.vscode/
+
+# Test and debugging files
+test_*.py
+check_encoders.py
+db_prediction_test.py
+
+# Experimental research
+experiment/
+experiments/
+
+# Old datasets
+Dataset/old_dataset_onlypreprocessed/
+
+# Private database scripts
+full_db_code.txt
+db_query.txt

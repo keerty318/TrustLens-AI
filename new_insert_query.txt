@@ -1,0 +1,451 @@
+USE trustlens_ai;
+
+INSERT INTO customers
+(
+    customer_name,
+    email,
+    phone,
+    age,
+    country,
+    customer_segment,
+    platform,
+    device_type,
+    created_date
+)
+VALUES
+('Aarav Sharma', 'aarav@example.com', '9000000001',
+ 28, 'India', 'Regular', 'Web', 'Desktop', '2023-01-15'),
+
+('Nisha Kapoor', 'nisha@example.com', '9000000002',
+ 32, 'India', 'Premium', 'Mobile', 'Android', '2022-06-10'),
+
+('Rohan Iyer', 'rohan@example.com', '9000000003',
+ 25, 'India', 'Regular', 'Web', 'Desktop', '2024-02-20'),
+
+('Priya Reddy', 'priya@example.com', '9000000004',
+ 35, 'India', 'Premium', 'Mobile', 'iOS', '2021-09-05'),
+
+('Karthik Menon', 'karthik@example.com', '9000000005',
+ 29, 'India', 'Regular', 'Web', 'Android', '2023-05-12'),
+
+('Sneha Patel', 'sneha@example.com', '9000000006',
+ 27, 'India', 'Regular', 'Mobile', 'Android', '2024-01-08'),
+
+('Arjun Nair', 'arjun@example.com', '9000000007',
+ 41, 'India', 'Premium', 'Web', 'Desktop', '2020-11-18'),
+
+('Meera Joshi', 'meera@example.com', '9000000008',
+ 30, 'India', 'Regular', 'Mobile', 'iOS', '2023-08-22'),
+
+('Vikram Singh', 'vikram@example.com', '9000000009',
+ 38, 'India', 'Regular', 'Web', 'Desktop', '2022-03-14'),
+
+('Ananya Rao', 'ananya@example.com', '9000000010',
+ 24, 'India', 'New', 'Mobile', 'Android', '2025-01-10');
+
+USE trustlens_ai;
+
+INSERT INTO orders
+(
+    customer_id,
+    order_date,
+    product_category,
+    payment_method,
+    order_amount_usd,
+    is_high_value_item,
+    discount_used,
+    shipping_carrier,
+    wishlist_to_cart_time_hrs,
+    order_status
+)
+VALUES
+
+-- Customer 1: Aarav
+(1, '2026-01-10 10:30:00', 'Electronics', 'Credit Card', 450.00, TRUE, FALSE, 'DHL', 12.50, 'Delivered'),
+(1, '2026-02-15 14:20:00', 'Books', 'UPI', 35.00, FALSE, TRUE, 'FedEx', 5.00, 'Delivered'),
+(1, '2026-03-20 09:15:00', 'Clothing', 'Credit Card', 80.00, FALSE, FALSE, 'DHL', 8.00, 'Delivered'),
+(1, '2026-05-05 16:40:00', 'Electronics', 'UPI', 600.00, TRUE, FALSE, 'FedEx', 18.00, 'Delivered'),
+
+-- Customer 2: Nisha
+(2, '2025-11-12 11:00:00', 'Beauty', 'Credit Card', 120.00, FALSE, TRUE, 'DHL', 6.00, 'Delivered'),
+(2, '2026-01-18 13:30:00', 'Electronics', 'UPI', 750.00, TRUE, FALSE, 'FedEx', 20.00, 'Delivered'),
+(2, '2026-03-11 10:10:00', 'Clothing', 'Credit Card', 150.00, FALSE, TRUE, 'DHL', 7.50, 'Delivered'),
+(2, '2026-05-22 15:20:00', 'Books', 'UPI', 45.00, FALSE, FALSE, 'FedEx', 4.50, 'Delivered'),
+
+-- Customer 3: Rohan
+(3, '2026-01-05 09:00:00', 'Electronics', 'COD', 500.00, TRUE, TRUE, 'DHL', 3.00, 'Delivered'),
+(3, '2026-01-25 12:00:00', 'Clothing', 'COD', 180.00, FALSE, TRUE, 'FedEx', 2.50, 'Delivered'),
+(3, '2026-02-14 17:30:00', 'Shoes', 'COD', 220.00, FALSE, TRUE, 'DHL', 1.50, 'Delivered'),
+(3, '2026-03-02 11:45:00', 'Electronics', 'COD', 650.00, TRUE, TRUE, 'FedEx', 2.00, 'Delivered'),
+
+-- Customer 4: Priya
+(4, '2025-10-10 10:00:00', 'Electronics', 'Credit Card', 1200.00, TRUE, FALSE, 'DHL', 25.00, 'Delivered'),
+(4, '2025-12-15 14:00:00', 'Beauty', 'Credit Card', 250.00, FALSE, TRUE, 'FedEx', 10.00, 'Delivered'),
+(4, '2026-02-20 09:30:00', 'Electronics', 'UPI', 900.00, TRUE, FALSE, 'DHL', 22.00, 'Delivered'),
+(4, '2026-05-10 16:00:00', 'Clothing', 'Credit Card', 180.00, FALSE, FALSE, 'FedEx', 12.00, 'Delivered'),
+
+-- Customer 5: Karthik
+(5, '2026-01-12 10:15:00', 'Books', 'UPI', 60.00, FALSE, TRUE, 'DHL', 5.00, 'Delivered'),
+(5, '2026-02-10 13:45:00', 'Electronics', 'Credit Card', 400.00, TRUE, FALSE, 'FedEx', 15.00, 'Delivered'),
+(5, '2026-04-08 11:20:00', 'Shoes', 'UPI', 140.00, FALSE, TRUE, 'DHL', 6.50, 'Delivered'),
+(5, '2026-06-01 17:00:00', 'Clothing', 'Credit Card', 90.00, FALSE, FALSE, 'FedEx', 9.00, 'Delivered'),
+
+-- Customer 6: Sneha
+(6, '2026-01-08 09:30:00', 'Electronics', 'COD', 800.00, TRUE, TRUE, 'DHL', 2.00, 'Delivered'),
+(6, '2026-01-20 10:30:00', 'Electronics', 'COD', 950.00, TRUE, TRUE, 'FedEx', 1.50, 'Delivered'),
+(6, '2026-02-05 15:00:00', 'Clothing', 'COD', 300.00, FALSE, TRUE, 'DHL', 2.50, 'Delivered'),
+(6, '2026-03-15 12:30:00', 'Electronics', 'COD', 1100.00, TRUE, TRUE, 'FedEx', 1.00, 'Delivered'),
+
+-- Customer 7: Arjun
+(7, '2025-08-15 10:00:00', 'Books', 'Credit Card', 40.00, FALSE, FALSE, 'DHL', 10.00, 'Delivered'),
+(7, '2025-10-20 13:00:00', 'Electronics', 'Credit Card', 550.00, TRUE, FALSE, 'FedEx', 20.00, 'Delivered'),
+(7, '2026-01-15 11:30:00', 'Clothing', 'UPI', 100.00, FALSE, TRUE, 'DHL', 8.00, 'Delivered'),
+(7, '2026-04-25 16:30:00', 'Electronics', 'Credit Card', 700.00, TRUE, FALSE, 'FedEx', 18.00, 'Delivered'),
+
+-- Customer 8: Meera
+(8, '2026-01-20 10:30:00', 'Beauty', 'UPI', 90.00, FALSE, TRUE, 'DHL', 7.00, 'Delivered'),
+(8, '2026-02-18 12:00:00', 'Clothing', 'Credit Card', 130.00, FALSE, FALSE, 'FedEx', 11.00, 'Delivered'),
+(8, '2026-04-12 14:30:00', 'Shoes', 'UPI', 180.00, FALSE, TRUE, 'DHL', 6.00, 'Delivered'),
+(8, '2026-06-10 09:45:00', 'Books', 'Credit Card', 50.00, FALSE, FALSE, 'FedEx', 5.50, 'Delivered'),
+
+-- Customer 9: Vikram
+(9, '2026-01-03 08:30:00', 'Electronics', 'COD', 1000.00, TRUE, TRUE, 'DHL', 1.00, 'Delivered'),
+(9, '2026-01-10 09:00:00', 'Electronics', 'COD', 1200.00, TRUE, TRUE, 'FedEx', 0.80, 'Delivered'),
+(9, '2026-01-18 10:00:00', 'Electronics', 'COD', 900.00, TRUE, TRUE, 'DHL', 1.20, 'Delivered'),
+(9, '2026-02-01 11:00:00', 'Shoes', 'COD', 350.00, FALSE, TRUE, 'FedEx', 1.50, 'Delivered'),
+
+-- Customer 10: Ananya - new customer
+(10, '2026-08-01 10:00:00', 'Books', 'UPI', 30.00, FALSE, FALSE, 'DHL', 6.00, 'Delivered'),
+(10, '2026-08-15 14:00:00', 'Clothing', 'UPI', 70.00, FALSE, TRUE, 'FedEx', 8.00, 'Delivered');
+
+
+SELECT
+    customer_id,
+    COUNT(*) AS total_orders,
+    MIN(order_date) AS first_order,
+    MAX(order_date) AS latest_order
+FROM orders
+GROUP BY customer_id
+ORDER BY customer_id;
+
+USE trustlens_ai;
+
+INSERT INTO returns
+(
+    order_id,
+    return_date,
+    refund_amount_requested_usd,
+    return_reason,
+    item_returned_opened,
+    return_packaging_intact,
+    photo_evidence_provided,
+    tracking_number_valid,
+    review_left_after_return
+)
+VALUES
+
+-- Customer 1: Aarav — 1 normal return
+(2, '2026-02-20 10:00:00', 35.00, 'Changed Mind',
+ FALSE, TRUE, TRUE, TRUE, TRUE),
+
+-- Customer 2: Nisha — 1 normal return
+(7, '2026-03-18 11:30:00', 150.00, 'Size Issue',
+ FALSE, TRUE, TRUE, TRUE, TRUE),
+
+-- Customer 3: Rohan — frequent returns
+(9, '2026-01-15 10:00:00', 500.00, 'Not as Expected',
+ TRUE, FALSE, FALSE, TRUE, FALSE),
+
+(10, '2026-02-01 12:00:00', 180.00, 'Changed Mind',
+ TRUE, FALSE, FALSE, TRUE, FALSE),
+
+(11, '2026-02-20 15:00:00', 220.00, 'Product Issue',
+ TRUE, FALSE, TRUE, FALSE, FALSE),
+
+-- Customer 4: Priya — 1 normal return
+(14, '2025-12-22 10:30:00', 250.00, 'Size Issue',
+ FALSE, TRUE, TRUE, TRUE, TRUE),
+
+-- Customer 5: Karthik — 1 normal return
+(19, '2026-04-15 10:00:00', 140.00, 'Changed Mind',
+ FALSE, TRUE, TRUE, TRUE, TRUE),
+
+-- Customer 6: Sneha — suspicious return pattern
+(21, '2026-01-15 09:00:00', 800.00, 'Not as Expected',
+ TRUE, FALSE, FALSE, FALSE, FALSE),
+
+(22, '2026-01-28 11:00:00', 950.00, 'Product Issue',
+ TRUE, FALSE, FALSE, FALSE, FALSE),
+
+(24, '2026-03-25 14:00:00', 1100.00, 'Changed Mind',
+ TRUE, FALSE, FALSE, FALSE, FALSE),
+
+-- Customer 7: Arjun — no returns
+
+-- Customer 8: Meera — 1 normal return
+(31, '2026-04-20 10:00:00', 180.00, 'Size Issue',
+ FALSE, TRUE, TRUE, TRUE, TRUE),
+
+-- Customer 9: Vikram — very high return behaviour
+(33, '2026-01-08 10:00:00', 1000.00, 'Not as Expected',
+ TRUE, FALSE, FALSE, FALSE, FALSE),
+
+(34, '2026-01-15 11:00:00', 1200.00, 'Product Issue',
+ TRUE, FALSE, FALSE, FALSE, FALSE),
+
+(35, '2026-01-25 13:00:00', 900.00, 'Changed Mind',
+ TRUE, FALSE, FALSE, FALSE, FALSE),
+
+(36, '2026-02-10 14:00:00', 350.00, 'Not as Expected',
+ TRUE, FALSE, FALSE, FALSE, FALSE),
+
+-- Customer 10: Ananya — 1 return out of 2 orders
+(38, '2026-08-20 10:00:00', 70.00, 'Size Issue',
+ FALSE, TRUE, TRUE, TRUE, TRUE);
+
+SELECT COUNT(*) AS total_returns
+FROM returns;
+
+SELECT
+    o.customer_id,
+    COUNT(DISTINCT o.order_id) AS total_orders,
+    COUNT(r.return_id) AS total_returns
+FROM orders o
+LEFT JOIN returns r
+    ON o.order_id = r.order_id
+GROUP BY o.customer_id
+ORDER BY o.customer_id;
+
+USE trustlens_ai;
+
+INSERT INTO customer_security
+(
+    customer_id,
+    multiple_accounts_flag,
+    refund_to_different_account,
+    address_change_before_delivery
+)
+VALUES
+(1, FALSE, FALSE, FALSE),
+(2, FALSE, FALSE, FALSE),
+(3, TRUE, FALSE, TRUE),
+(4, FALSE, FALSE, FALSE),
+(5, FALSE, FALSE, FALSE),
+(6, TRUE, TRUE, TRUE),
+(7, FALSE, FALSE, FALSE),
+(8, FALSE, FALSE, FALSE),
+(9, TRUE, TRUE, TRUE),
+(10, FALSE, FALSE, FALSE);
+
+SELECT *
+FROM customer_security
+ORDER BY customer_id;
+
+SELECT COUNT(*) AS total_security_records
+FROM customer_security;
+
+USE trustlens_ai;
+
+INSERT INTO customer_interactions
+(
+    customer_id,
+    previous_dispute_count,
+    customer_support_contacts,
+    interaction_date
+)
+VALUES
+(1, 0, 1, '2026-05-06 10:00:00'),
+(2, 0, 2, '2026-05-23 11:30:00'),
+(3, 2, 5, '2026-03-03 14:00:00'),
+(4, 0, 1, '2026-05-11 09:30:00'),
+(5, 1, 3, '2026-06-02 15:00:00'),
+(6, 3, 7, '2026-03-26 16:30:00'),
+(7, 0, 0, '2026-04-26 10:30:00'),
+(8, 0, 2, '2026-06-11 11:00:00'),
+(9, 5, 10, '2026-02-11 13:30:00'),
+(10, 0, 1, '2026-08-21 10:00:00');
+
+SELECT *
+FROM customer_interactions
+ORDER BY customer_id;
+
+SELECT
+    (SELECT COUNT(*) FROM customers) AS customers,
+    (SELECT COUNT(*) FROM orders) AS orders,
+    (SELECT COUNT(*) FROM returns) AS returns,
+    (SELECT COUNT(*) FROM customer_security) AS security,
+    (SELECT COUNT(*) FROM customer_interactions) AS interactions,
+    (SELECT COUNT(*) FROM trust_assessments) AS assessments;
+
+USE trustlens_ai;
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    c.age,
+    c.country,
+    c.customer_segment,
+    c.platform,
+    c.device_type,
+    c.created_date,
+
+    -- Account feature
+    DATEDIFF(CURRENT_DATE, c.created_date) AS account_age_days,
+
+    -- Lifetime order features
+    COUNT(DISTINCT o.order_id) AS total_orders_lifetime,
+    COALESCE(AVG(o.order_amount_usd), 0) AS avg_order_value_usd,
+
+    -- Lifetime return features
+    COUNT(DISTINCT r.return_id) AS total_returns_lifetime,
+
+    ROUND(
+        COUNT(DISTINCT r.return_id) * 100.0 /
+        NULLIF(COUNT(DISTINCT o.order_id), 0),
+        2
+    ) AS return_rate_pct,
+
+    -- Security
+    COALESCE(cs.multiple_accounts_flag, 0) AS multiple_accounts_flag,
+    COALESCE(cs.refund_to_different_account, 0) AS refund_to_different_account,
+    COALESCE(cs.address_change_before_delivery, 0) AS address_change_before_delivery,
+
+    -- Interactions
+    COALESCE(ci.previous_dispute_count, 0) AS previous_dispute_count,
+    COALESCE(ci.customer_support_contacts, 0) AS customer_support_contacts
+
+FROM customers c
+
+LEFT JOIN orders o
+    ON c.customer_id = o.customer_id
+
+LEFT JOIN returns r
+    ON o.order_id = r.order_id
+
+LEFT JOIN customer_security cs
+    ON c.customer_id = cs.customer_id
+
+LEFT JOIN customer_interactions ci
+    ON c.customer_id = ci.customer_id
+
+WHERE c.customer_id = 1
+
+GROUP BY
+    c.customer_id,
+    c.customer_name,
+    c.age,
+    c.country,
+    c.customer_segment,
+    c.platform,
+    c.device_type,
+    c.created_date,
+    cs.multiple_accounts_flag,
+    cs.refund_to_different_account,
+    cs.address_change_before_delivery,
+    ci.previous_dispute_count,
+    ci.customer_support_contacts;
+    
+    USE trustlens_ai;
+
+UPDATE customers
+SET customer_segment = CASE customer_id
+    WHEN 1 THEN 'Silver'
+    WHEN 2 THEN 'Gold'
+    WHEN 3 THEN 'Silver'
+    WHEN 4 THEN 'Platinum'
+    WHEN 5 THEN 'Silver'
+    WHEN 6 THEN 'Silver'
+    WHEN 7 THEN 'Platinum'
+    WHEN 8 THEN 'Silver'
+    WHEN 9 THEN 'Silver'
+    WHEN 10 THEN 'New'
+END;
+USE trustlens_ai;
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    c.age,
+    c.country,
+    c.customer_segment,
+    c.platform,
+    c.device_type,
+    c.created_date,
+
+    -- Account feature
+    DATEDIFF(CURRENT_DATE, c.created_date) AS account_age_days,
+
+    -- Lifetime order features
+    COUNT(DISTINCT o.order_id) AS total_orders_lifetime,
+    COALESCE(AVG(o.order_amount_usd), 0) AS avg_order_value_usd,
+
+    -- Lifetime return features
+    COUNT(DISTINCT r.return_id) AS total_returns_lifetime,
+
+    ROUND(
+        COUNT(DISTINCT r.return_id) * 100.0 /
+        NULLIF(COUNT(DISTINCT o.order_id), 0),
+        2
+    ) AS return_rate_pct,
+
+    -- Security
+    COALESCE(cs.multiple_accounts_flag, 0) AS multiple_accounts_flag,
+    COALESCE(cs.refund_to_different_account, 0) AS refund_to_different_account,
+    COALESCE(cs.address_change_before_delivery, 0) AS address_change_before_delivery,
+
+    -- Interactions
+    COALESCE(ci.previous_dispute_count, 0) AS previous_dispute_count,
+    COALESCE(ci.customer_support_contacts, 0) AS customer_support_contacts
+
+FROM customers c
+
+LEFT JOIN orders o
+    ON c.customer_id = o.customer_id
+
+LEFT JOIN returns r
+    ON o.order_id = r.order_id
+
+LEFT JOIN customer_security cs
+    ON c.customer_id = cs.customer_id
+
+LEFT JOIN customer_interactions ci
+    ON c.customer_id = ci.customer_id
+
+WHERE c.customer_id = 1
+
+GROUP BY
+    c.customer_id,
+    c.customer_name,
+    c.age,
+    c.country,
+    c.customer_segment,
+    c.platform,
+    c.device_type,
+    c.created_date,
+    cs.multiple_accounts_flag,
+    cs.refund_to_different_account,
+    cs.address_change_before_delivery,
+    ci.previous_dispute_count,
+    ci.customer_support_contacts;
+    
+    USE trustlens_ai;
+
+UPDATE customers
+SET customer_segment = CASE customer_id
+    WHEN 1 THEN 'Silver'
+    WHEN 2 THEN 'Gold'
+    WHEN 3 THEN 'Silver'
+    WHEN 4 THEN 'Platinum'
+    WHEN 5 THEN 'Silver'
+    WHEN 6 THEN 'Silver'
+    WHEN 7 THEN 'Platinum'
+    WHEN 8 THEN 'Silver'
+    WHEN 9 THEN 'Silver'
+    WHEN 10 THEN 'New'
+END;
+SELECT customer_id, customer_name, customer_segment
+FROM customers
+ORDER BY customer_id;
+
+SELECT COUNT(*) AS assessment_count
+FROM trust_assessments;

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Adaptive Seller Protection | TrustLens AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='bootstrap-icons/font/bootstrap-icons.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        body {
+            background: #f6f8fc;
+        }
+
+        .dashboard-wrapper {
+            margin-left: 290px;
+            padding: 25px;
+        }
+
+        .metric-card {
+            border: 0;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+            height: 100%;
+        }
+
+        .customer-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+            margin-bottom: 20px;
+        }
+
+        .policy-card {
+            border: 1px solid #e7e9ef;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #ffffff;
+        }
+
+        .action-item {
+            padding: 14px;
+            border-radius: 12px;
+            background: #f8f9fb;
+            margin-bottom: 10px;
+        }
+
+        .section-card {
+            border: 0;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+        }
+
+        .status-enabled {
+            color: #198754;
+            font-weight: 700;
+        }
+
+        .status-disabled {
+            color: #dc3545;
+            font-weight: 700;
+        }
+
+        .status-required {
+            color: #fd7e14;
+            font-weight: 700;
+        }
+
+        .status-frozen {
+            color: #dc3545;
+            font-weight: 700;
+        }
+
+        .policy-status-card {
+            border-radius: 14px;
+            padding: 18px;
+            background: #f8f9fa;
+            height: 100%;
+        }
+
+        .policy-status-label {
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 6px;
+        }
+
+        .policy-status-value {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .engine-banner {
+            border-radius: 16px;
+            padding: 18px 20px;
+            background: #e7f1ff;
+            border: 1px solid #cfe2ff;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+{% include 'navbar.html' %}
+
+
+<div class="dashboard-wrapper">
+
+    <div class="container-fluid">
+
+
+        <!-- ==================================================
+             HEADER
+        ================================================== -->
+
+        <div class="mb-4">
+
+            <h2 class="fw-bold">
+                Adaptive Seller Protection
+            </h2>
+
+            <p class="text-muted mb-0">
+                Your business, auto-protected through TrustLens AI
+                behavioural trust assessment.
+            </p>
+
+        </div>
+
+
+        {% if assessment %}
+
+
+        <!-- ==================================================
+             SELECTED CUSTOMER
+        ================================================== -->
+
+        <div class="customer-card">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <small class="text-muted">
+                        SELECTED CUSTOMER
+                    </small>
+
+                    <h4 class="fw-bold mb-1">
+                        {{ assessment.customer_name }}
+                    </h4>
+
+                    <p class="mb-0 text-muted">
+
+                        Customer ID:
+
+                        <strong>
+                            {{ assessment.customer_id }}
+                        </strong>
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end">
+
+                    <span class="badge bg-primary">
+                        {{ assessment.customer_segment }}
+                    </span>
+
+                    <span class="badge bg-light text-dark">
+                        {{ assessment.platform }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <div class="row g-3 mb-4">
+
+
+            <!-- CTI -->
+
+            <div class="col-md-3">
+
+                <div class="card metric-card">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Customer Trust
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+
+                            {{ "%.0f"|format(assessment.cti * 100) }}
+
+                            <small class="text-muted">
+                                /100
+                            </small>
+
+                        </h3>
+
+
+                        {% if assessment.cti >= 0.75 %}
+
+                        <span class="badge bg-success">
+                            High Trust
+                        </span>
+
+                        {% elif assessment.cti >= 0.50 %}
+
+                        <span class="badge bg-warning text-dark">
+                            Medium Trust
+                        </span>
+
+                        {% elif assessment.cti >= 0.25 %}
+
+                        <span class="badge bg-warning text-dark">
+                            Low Trust
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            Critical Trust
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- E1 RISK -->
+
+            <div class="col-md-3">
+
+                <div class="card metric-card">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Behaviour Risk
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+
+                            {% if assessment.anomaly_prediction == 'High Risk' %}
+
+                            High Risk
+
+                            {% else %}
+
+                            Normal
+
+                            {% endif %}
+
+                        </h3>
+
+
+                        {% if assessment.anomaly_prediction == 'High Risk' %}
+
+                        <span class="badge bg-danger">
+                            Anomaly Detected
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-success">
+                            Normal Behaviour
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ASPE -->
+
+            <div class="col-md-3">
+
+                <div class="card metric-card">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            ASPE Trust Level
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            {{ assessment.trust_level }}
+                        </h3>
+
+
+                        {% if assessment.trust_level == "High Trust" %}
+
+                        <span class="badge bg-success">
+                            Protected
+                        </span>
+
+                        {% elif assessment.trust_level == "Medium Trust" %}
+
+                        <span class="badge bg-warning text-dark">
+                            Monitoring
+                        </span>
+
+                        {% elif assessment.trust_level == "Low Trust" %}
+
+                        <span class="badge bg-warning text-dark">
+                            Restricted
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            Critical
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROTECTION -->
+
+            <div class="col-md-3">
+
+                <div class="card metric-card">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Protection Status
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            Active
+                        </h3>
+
+                        <span class="badge bg-success">
+                            AUTO ENGAGED
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ==================================================
+             ASPE ENGINE
+        ================================================== -->
+
+        <div class="card section-card mb-4">
+
+            <div class="card-header d-flex
+                        justify-content-between
+                        align-items-center">
+
+                <strong>
+                    Adaptive Seller Protection Engine
+                </strong>
+
+                <span class="badge bg-success">
+                    AI ACTIVE
+                </span>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <div class="row">
+
+
+                    <!-- RECOMMENDED ACTIONS -->
+
+                    <div class="col-md-7">
+
+                        <h5 class="mb-3">
+                            Recommended Protection Actions
+                        </h5>
+
+
+                        {% if assessment.recommended_action %}
+
+                            {% for action in assessment.recommended_action.split('\n') %}
+
+                            <div class="action-item">
+
+                                <i class="bi bi-shield-check
+                                          text-primary me-2"></i>
+
+                                {{ action }}
+
+                            </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                        <div class="alert alert-info">
+
+                            No additional protection action is
+                            currently required.
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PROTECTION DECISION -->
+
+                    <div class="col-md-5">
+
+                        <h5 class="mb-3">
+                            Protection Decision
+                        </h5>
+
+
+                        <div class="policy-card">
+
+                            <div class="d-flex
+                                        justify-content-between">
+
+                                <span>
+                                    Trust Level
+                                </span>
+
+                                <strong>
+                                    {{ assessment.trust_level }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="policy-card">
+
+                            <div class="d-flex
+                                        justify-content-between">
+
+                                <span>
+                                    Behaviour Risk
+                                </span>
+
+                                <strong>
+
+                                    {% if assessment.anomaly_prediction == 'High Risk' %}
+
+                                    High Risk
+
+                                    {% else %}
+
+                                    Normal
+
+                                    {% endif %}
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="policy-card">
+
+                            <div class="d-flex
+                                        justify-content-between">
+
+                                <span>
+                                    CTI
+                                </span>
+
+                                <strong>
+                                    {{ "%.4f"|format(assessment.cti) }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="policy-card">
+
+                            <div class="d-flex
+                                        justify-content-between">
+
+                                <span>
+                                    Model Version
+                                </span>
+
+                                <strong>
+                                    {{ assessment.model_version }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             ACTIVE ENFORCEMENT POLICY
+        ================================================== -->
+
+        <div class="card section-card mb-4">
+
+            <div class="card-header d-flex
+                        justify-content-between
+                        align-items-center">
+
+                <strong>
+                    Active Enforcement Policy
+                </strong>
+
+                <span class="badge bg-success">
+                    POLICY APPLIED
+                </span>
+
+            </div>
+
+
+            <div class="card-body">
+
+
+                <div class="engine-banner mb-4">
+
+                    <div class="d-flex align-items-center">
+
+                        <div>
+
+                            <strong>
+                                TrustLens enforcement is active
+                            </strong>
+
+                            <p class="mb-0 mt-1 text-muted">
+
+                                The ASPE decision has been converted
+                                into application-level customer
+                                controls.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-3">
+
+
+                    <!-- ACCOUNT STATUS -->
+
+                    <div class="col-md-4">
+
+                        <div class="policy-status-card">
+
+                            <div class="policy-status-label">
+                                Account Status
+                            </div>
+
+
+                            {% if assessment.trust_level == "Critical Trust" %}
+
+                            <div class="policy-status-value
+                                        status-frozen">
+
+                                <i class="bi bi-lock-fill me-1"></i>
+                                Frozen
+
+                            </div>
+
+                            {% else %}
+
+                            <div class="policy-status-value
+                                        status-enabled">
+
+                                <i class="bi bi-check-circle-fill me-1"></i>
+                                Active
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ORDERS -->
+
+                    <div class="col-md-4">
+
+                        <div class="policy-status-card">
+
+                            <div class="policy-status-label">
+                                New Orders
+                            </div>
+
+
+                            {% if assessment.trust_level == "Critical Trust" %}
+
+                            <div class="policy-status-value
+                                        status-disabled">
+
+                                <i class="bi bi-x-circle-fill me-1"></i>
+                                Blocked
+
+                            </div>
+
+                            {% else %}
+
+                            <div class="policy-status-value
+                                        status-enabled">
+
+                                <i class="bi bi-check-circle-fill me-1"></i>
+                                Enabled
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RETURNS -->
+
+                    <div class="col-md-4">
+
+                        <div class="policy-status-card">
+
+                            <div class="policy-status-label">
+                                Returns
+                            </div>
+
+
+                            {% if assessment.trust_level in
+                                  ["Low Trust", "Critical Trust"] %}
+
+                            <div class="policy-status-value
+                                        status-disabled">
+
+                                <i class="bi bi-slash-circle-fill me-1"></i>
+                                Restricted
+
+                            </div>
+
+                            {% else %}
+
+                            <div class="policy-status-value
+                                        status-enabled">
+
+                                <i class="bi bi-check-circle-fill me-1"></i>
+                                Enabled
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COD -->
+
+                    <div class="col-md-4">
+
+                        <div class="policy-status-card">
+
+                            <div class="policy-status-label">
+                                Cash on Delivery
+                            </div>
+
+
+                            {% if assessment.trust_level in
+                                  ["Low Trust", "Critical Trust"] %}
+
+                            <div class="policy-status-value
+                                        status-disabled">
+
+                                <i class="bi bi-x-circle-fill me-1"></i>
+                                Disabled
+
+                            </div>
+
+                            {% else %}
+
+                            <div class="policy-status-value
+                                        status-enabled">
+
+                                <i class="bi bi-check-circle-fill me-1"></i>
+                                Enabled
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HIGH VALUE -->
+
+                    <div class="col-md-4">
+
+                        <div class="policy-status-card">
+
+                            <div class="policy-status-label">
+                                High-Value Products
+                            </div>
+
+
+                            {% if assessment.trust_level in
+                                  ["Low Trust", "Critical Trust"] %}
+
+                            <div class="policy-status-value
+                                        status-disabled">
+
+                                <i class="bi bi-eye-slash-fill me-1"></i>
+                                Hidden
+
+                            </div>
+
+                            {% else %}
+
+                            <div class="policy-status-value
+                                        status-enabled">
+
+                                <i class="bi bi-eye-fill me-1"></i>
+                                Visible
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- VERIFICATION -->
+
+                    <div class="col-md-4">
+
+                        <div class="policy-status-card">
+
+                            <div class="policy-status-label">
+                                Verification
+                            </div>
+
+
+                            {% if assessment.trust_level != "High Trust" %}
+
+                            <div class="policy-status-value
+                                        status-required">
+
+                                <i class="bi bi-exclamation-circle-fill me-1"></i>
+                                Required
+
+                            </div>
+
+                            {% else %}
+
+                            <div class="policy-status-value
+                                        status-enabled">
+
+                                <i class="bi bi-check-circle-fill me-1"></i>
+                                Not Required
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             POLICY EXPLANATION
+        ================================================== -->
+
+        <div class="card section-card mb-4">
+
+            <div class="card-body">
+
+                <h5 class="fw-bold mb-3">
+                    How the Protection Decision Works
+                </h5>
+
+                <p class="text-muted">
+
+                    TrustLens first evaluates customer behaviour
+                    using the Customer Trust Index and the E1
+                    anomaly detector. The Adaptive Seller
+                    Protection Engine then determines the
+                    appropriate trust level and activates
+                    progressively restrictive application-level
+                    controls.
+
+                </p>
+
+
+                <div class="row g-3 mt-2">
+
+
+                    <div class="col-md-3">
+
+                        <div class="policy-card">
+
+                            <strong>
+                                High Trust
+                            </strong>
+
+                            <p class="text-muted small mt-2 mb-0">
+
+                                Full customer access with normal
+                                purchasing and return privileges.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <div class="policy-card">
+
+                            <strong>
+                                Medium Trust
+                            </strong>
+
+                            <p class="text-muted small mt-2 mb-0">
+
+                                Customer activity remains available
+                                with additional verification.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <div class="policy-card">
+
+                            <strong>
+                                Low Trust
+                            </strong>
+
+                            <p class="text-muted small mt-2 mb-0">
+
+                                Sensitive activities such as COD,
+                                high-value products and returns
+                                become restricted.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <div class="policy-card">
+
+                            <strong>
+                                Critical Trust
+                            </strong>
+
+                            <p class="text-muted small mt-2 mb-0">
+
+                                Account is frozen and new orders
+                                and sensitive activities are blocked.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             AI SUMMARY
+        ================================================== -->
+
+        <div class="row g-4 mb-4">
+
+
+            <div class="col-lg-8">
+
+                <div class="card section-card">
+
+                    <div class="card-header">
+
+                        <strong>
+                            AI Behaviour Summary
+                        </strong>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>
+
+                            TrustLens AI evaluated the selected
+                            customer's behavioural signals using
+                            RBS, AIS, CIS, RES and PES. These signals
+                            were combined into the Customer Trust
+                            Index and evaluated by the E1 anomaly
+                            detector and Adaptive Seller Protection
+                            Engine.
+
+                        </p>
+
+
+                        <div class="mt-3">
+
+                            <span class="badge bg-primary me-2">
+
+                                CTI:
+                                {{ "%.0f"|format(assessment.cti * 100) }}/100
+
+                            </span>
+
+
+                            {% if assessment.anomaly_prediction == 'High Risk' %}
+
+                            <span class="badge bg-danger">
+                                Elevated Behaviour Risk
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-success">
+                                Normal Behaviour
+                            </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIVITY -->
+
+            <div class="col-lg-4">
+
+                <div class="card section-card">
+
+                    <div class="card-header">
+
+                        <strong>
+                            Protection Activity
+                        </strong>
+
+                    </div>
+
+
+                    <ul class="list-group list-group-flush">
+
+
+                        <li class="list-group-item">
+
+                            <i class="bi bi-check-circle text-success me-2"></i>
+
+                            Customer behaviour analyzed
+
+                        </li>
+
+
+                        <li class="list-group-item">
+
+                            <i class="bi bi-check-circle text-success me-2"></i>
+
+                            CTI generated
+
+                        </li>
+
+
+                        <li class="list-group-item">
+
+                            <i class="bi bi-check-circle text-success me-2"></i>
+
+                            Isolation Forest evaluated
+
+                        </li>
+
+
+                        <li class="list-group-item">
+
+                            <i class="bi bi-check-circle text-success me-2"></i>
+
+                            ASPE decision generated
+
+                        </li>
+
+
+                        <li class="list-group-item">
+
+                            <i class="bi bi-check-circle text-success me-2"></i>
+
+                            Enforcement policy applied
+
+                        </li>
+
+
+                        <li class="list-group-item">
+
+                            <i class="bi bi-check-circle text-success me-2"></i>
+
+                            Assessment saved
+
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- ==================================================
+             NO CUSTOMER
+        ================================================== -->
+
+        <div class="alert alert-info mt-4">
+
+            <h5>
+                No customer assessment available.
+            </h5>
+
+            <p>
+                Please select and analyze a customer first.
+            </p>
+
+            <a href="{{ url_for('customer_analysis') }}"
+               class="btn btn-primary">
+
+                Go to Customer Analysis
+
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+
+<script
+    src="{{ url_for('static',
+        filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js') }}">
+</script>
+
+
+</body>
+
+</html>

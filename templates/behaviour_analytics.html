@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Behaviour Analytics - TrustLens AI</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css') }}">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='bootstrap-icons/font/bootstrap-icons.css') }}">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        body {
+            background: #f6f8fc;
+        }
+
+        .dashboard-wrapper {
+            margin-left: 290px;
+            padding: 25px;
+        }
+
+        .metric-card {
+            border-radius: 18px;
+            border: 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+        }
+
+        .chart-box,
+        .heatmap-box,
+        .timeline-box,
+        .distribution-box {
+
+            background: #fff;
+
+            border-radius: 18px;
+
+            padding: 20px;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+
+            height: 100%;
+        }
+
+        .placeholder-chart {
+
+            height: 280px;
+
+            border: 2px dashed #d8dce8;
+
+            border-radius: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #777;
+        }
+
+        .heat-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 12px;
+
+            margin-bottom: 10px;
+
+            border-radius: 10px;
+
+            background: #f8f9fb;
+        }
+
+        .timeline-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+        }
+
+        .metric-value {
+
+            font-size: 32px;
+
+            font-weight: 700;
+
+            margin-top: 8px;
+        }
+
+        .customer-info {
+
+            background: #ffffff;
+
+            border-radius: 18px;
+
+            padding: 20px;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+{% include 'navbar.html' %}
+
+
+<div class="dashboard-wrapper">
+
+    <div class="container-fluid">
+
+
+        <!-- ==================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <h2 class="fw-bold">
+            Behaviour Analytics
+        </h2>
+
+        <p class="text-muted">
+            Behavioural signals and trust indicators for the selected customer.
+        </p>
+
+
+        {% if assessment %}
+
+
+        <!-- ==================================================
+             CUSTOMER INFORMATION
+        ================================================== -->
+
+        <div class="customer-info">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <small class="text-muted">
+                        SELECTED CUSTOMER
+                    </small>
+
+                    <h4 class="fw-bold mb-1">
+                        {{ assessment.customer_name }}
+                    </h4>
+
+                    <p class="mb-0 text-muted">
+
+                        Customer ID:
+                        <strong>
+                            {{ assessment.customer_id }}
+                        </strong>
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end">
+
+                    <span class="badge bg-primary">
+
+                        {{ assessment.customer_segment }}
+
+                    </span>
+
+                    <span class="badge bg-light text-dark">
+
+                        {{ assessment.platform }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             BEHAVIOUR SCORE CARDS
+        ================================================== -->
+
+        <div class="row g-3 mb-4">
+
+
+            <!-- RBS -->
+
+            <div class="col">
+
+                <div class="card metric-card">
+
+                    <div class="card-body">
+
+                        <small>
+                            RBS
+                        </small>
+
+                        <div class="metric-value">
+
+                            {{ "%.0f"|format(assessment.rbs * 100) }}
+
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            Return Behaviour
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AIS -->
+
+            <div class="col">
+
+                <div class="card metric-card">
+
+                    <div class="card-body">
+
+                        <small>
+                            AIS
+                        </small>
+
+                        <div class="metric-value">
+
+                            {{ "%.0f"|format(assessment.ais * 100) }}
+
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            Account Integrity
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CIS -->
+
+            <div class="col">
+
+                <div class="card metric-card">
+
+                    <div class="card-body">
+
+                        <small>
+                            CIS
+                        </small>
+
+                        <div class="metric-value">
+
+                            {{ "%.0f"|format(assessment.cis * 100) }}
+
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            Customer Integrity
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RES -->
+
+            <div class="col">
+
+                <div class="card metric-card">
+
+                    <div class="card-body">
+
+                        <small>
+                            RES
+                        </small>
+
+                        <div class="metric-value">
+
+                            {{ "%.0f"|format(assessment.res * 100) }}
+
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            Return Experience
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PES -->
+
+            <div class="col">
+
+                <div class="card metric-card">
+
+                    <div class="card-body">
+
+                        <small>
+                            PES
+                        </small>
+
+                        <div class="metric-value">
+
+                            {{ "%.0f"|format(assessment.pes * 100) }}
+
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            Purchase Engagement
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             ANALYTICS
+        ================================================== -->
+
+        <div class="row g-4">
+
+
+            <!-- CTI HISTORY -->
+
+            <div class="col-lg-8">
+
+                <div class="chart-box">
+
+                    <h5>
+                        Purchase vs Return Analytics
+                    </h5>
+
+                    <p class="text-muted">
+                        Customer Trust Index history
+                    </p>
+
+                    <div style="height:280px;">
+
+                        <canvas id="behaviourChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK HEAT MAP -->
+
+            <div class="col-lg-4">
+
+                <div class="heatmap-box">
+
+                    <h5>
+                        Risk Heat Map
+                    </h5>
+
+
+                    <!-- RBS -->
+
+                    <div class="heat-item">
+
+                        <span>
+                            Return Behaviour
+                        </span>
+
+                        {% if assessment.rbs >= 0.75 %}
+
+                        <span class="badge bg-success">
+                            SAFE
+                        </span>
+
+                        {% elif assessment.rbs >= 0.50 %}
+
+                        <span class="badge bg-warning text-dark">
+                            CAUTION
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            ELEVATED
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- AIS -->
+
+                    <div class="heat-item">
+
+                        <span>
+                            Account Integrity
+                        </span>
+
+                        {% if assessment.ais >= 0.75 %}
+
+                        <span class="badge bg-success">
+                            SAFE
+                        </span>
+
+                        {% elif assessment.ais >= 0.50 %}
+
+                        <span class="badge bg-warning text-dark">
+                            CAUTION
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            ELEVATED
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- CIS -->
+
+                    <div class="heat-item">
+
+                        <span>
+                            Customer Integrity
+                        </span>
+
+                        {% if assessment.cis >= 0.75 %}
+
+                        <span class="badge bg-success">
+                            SAFE
+                        </span>
+
+                        {% elif assessment.cis >= 0.50 %}
+
+                        <span class="badge bg-warning text-dark">
+                            CAUTION
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            ELEVATED
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- RES -->
+
+                    <div class="heat-item">
+
+                        <span>
+                            Return Experience
+                        </span>
+
+                        {% if assessment.res >= 0.75 %}
+
+                        <span class="badge bg-success">
+                            SAFE
+                        </span>
+
+                        {% elif assessment.res >= 0.50 %}
+
+                        <span class="badge bg-warning text-dark">
+                            CAUTION
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            ELEVATED
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PES -->
+
+                    <div class="heat-item">
+
+                        <span>
+                            Purchase Engagement
+                        </span>
+
+                        {% if assessment.pes >= 0.75 %}
+
+                        <span class="badge bg-success">
+                            SAFE
+                        </span>
+
+                        {% elif assessment.pes >= 0.50 %}
+
+                        <span class="badge bg-warning text-dark">
+                            CAUTION
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            ELEVATED
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 TRUST DISTRIBUTION
+            ================================================== -->
+
+            <div class="col-lg-8">
+
+                <div class="distribution-box">
+
+                    <h5>
+                        Customer Trust Index
+                    </h5>
+
+                    <p class="text-muted">
+                        Current trust assessment
+                    </p>
+
+                    <div style="height:280px;">
+
+                        <canvas id="trustChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 CURRENT ASSESSMENT
+            ================================================== -->
+
+            <div class="col-lg-4">
+
+                <div class="timeline-box">
+
+                    <h5>
+                        Current Behaviour Status
+                    </h5>
+
+
+                    <div class="timeline-item">
+
+                        <span>
+                            RBS
+                        </span>
+
+                        <strong>
+                            {{ "%.4f"|format(assessment.rbs) }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <span>
+                            AIS
+                        </span>
+
+                        <strong>
+                            {{ "%.4f"|format(assessment.ais) }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <span>
+                            CIS
+                        </span>
+
+                        <strong>
+                            {{ "%.4f"|format(assessment.cis) }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <span>
+                            RES
+                        </span>
+
+                        <strong>
+                            {{ "%.4f"|format(assessment.res) }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <span>
+                            PES
+                        </span>
+
+                        <strong>
+                            {{ "%.4f"|format(assessment.pes) }}
+                        </strong>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <div class="timeline-item">
+
+                        <strong>
+                            CTI
+                        </strong>
+
+                        <strong class="text-primary">
+
+                            {{ "%.4f"|format(assessment.cti) }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- ==================================================
+             NO CUSTOMER SELECTED
+        ================================================== -->
+
+        <div class="alert alert-info mt-4">
+
+            <h5>
+                No customer assessment available.
+            </h5>
+
+            <p>
+                Please select and analyze a customer first.
+            </p>
+
+            <a
+                href="{{ url_for('customer_analysis') }}"
+                class="btn btn-primary">
+
+                Go to Customer Analysis
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     CHART.JS
+================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+{% if assessment %}
+
+<script>
+
+    const chartLabels = {{ chart_labels | tojson }};
+
+    const chartValues = {{ chart_values | tojson }};
+
+
+    /* ==============================================
+       CTI HISTORY CHART
+    ============================================== */
+
+    const behaviourCanvas =
+        document.getElementById("behaviourChart");
+
+    if (behaviourCanvas) {
+
+        new Chart(
+            behaviourCanvas,
+            {
+
+                type: "line",
+
+                data: {
+
+                    labels: chartLabels,
+
+                    datasets: [
+
+                        {
+
+                            label: "Customer Trust Index",
+
+                            data: chartValues,
+
+                            tension: 0.35,
+
+                            fill: true,
+
+                            borderWidth: 2,
+
+                            pointRadius: 4
+
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            max: 100
+
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* ==============================================
+       CURRENT TRUST DISTRIBUTION
+    ============================================== */
+
+    const trustCanvas =
+        document.getElementById("trustChart");
+
+    if (trustCanvas) {
+
+        new Chart(
+            trustCanvas,
+            {
+
+                type: "bar",
+
+                data: {
+
+                    labels: [
+                        "RBS",
+                        "AIS",
+                        "CIS",
+                        "RES",
+                        "PES",
+                        "CTI"
+                    ],
+
+                    datasets: [
+
+                        {
+
+                            label: "Score",
+
+                            data: [
+
+                                {{ assessment.rbs * 100 }},
+                                {{ assessment.ais * 100 }},
+                                {{ assessment.cis * 100 }},
+                                {{ assessment.res * 100 }},
+                                {{ assessment.pes * 100 }},
+                                {{ assessment.cti * 100 }}
+
+                            ],
+
+                            borderWidth: 1
+
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            max: 100
+
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+
+    }
+
+</script>
+
+{% endif %}
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js') }}">
+</script>
+
+
+</body>
+
+</html>

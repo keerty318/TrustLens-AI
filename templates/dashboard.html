@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Dashboard | TrustLens AI</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css') }}">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='bootstrap-icons/font/bootstrap-icons.css') }}">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+
+    /* ==========================================================
+       DASHBOARD
+    ========================================================== */
+
+    .dashboard-wrapper {
+      min-height: 100vh;
+    }
+
+    /* ==========================================================
+       TOP BAR
+    ========================================================== */
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 440px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+      z-index: 2;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 50px;
+      border: none;
+      outline: none;
+      border-radius: 14px;
+      padding: 0 20px 0 48px;
+      background: #f6f7fb;
+      color: #17213c;
+      box-shadow: inset 0 0 0 1px #edf0f5;
+    }
+
+    .search-box input:focus {
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+    }
+
+    .search-results {
+      position: absolute;
+      top: 58px;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+      display: none;
+      overflow: hidden;
+    }
+
+    .search-result-item {
+      padding: 13px 18px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+
+    .search-result-item:hover {
+      background: #f8f9ff;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-title {
+      font-weight: 700;
+      color: #17213c;
+    }
+
+    .search-result-subtitle {
+      font-size: 12px;
+      color: #6c757d;
+      margin-top: 3px;
+    }
+
+    .top-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e7f1ff;
+      color: #0d6efd;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .top-profile h6 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .top-profile small {
+      color: #6c757d;
+    }
+
+    /* ==========================================================
+       HEADER
+    ========================================================== */
+
+    .dashboard-header {
+      margin-bottom: 35px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 30px;
+      background: #e8fff4;
+      color: #059669;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .live-badge i {
+      font-size: 7px;
+    }
+
+    .dashboard-header h1 {
+      font-size: 52px;
+      line-height: 1.1;
+      font-weight: 800;
+      color: #10203d;
+      margin-bottom: 18px;
+    }
+
+    .dashboard-header h1 span {
+      color: #5865f2;
+    }
+
+    .dashboard-header p {
+      max-width: 760px;
+      color: #55708f;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .header-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* ==========================================================
+       MAIN CARDS
+    ========================================================== */
+
+    .overview-card,
+    .cti-card,
+    .score-card,
+    .analytics-card {
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 8px 28px rgba(25, 42, 70, 0.07);
+    }
+
+    .overview-card {
+      padding: 32px;
+      min-height: 255px;
+    }
+
+    .overview-card > .d-flex {
+      align-items: flex-start;
+    }
+
+    .overview-card small,
+    .cti-card > small,
+    .score-card > small {
+      color: #526b88;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .overview-card h4 {
+      font-weight: 750;
+      color: #17213c;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badges .badge {
+      padding: 8px 13px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .profile-button {
+      min-width: 150px;
+      min-height: 78px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .overview-divider {
+      margin: 25px 0;
+      border-color: #e5e8ed;
+    }
+
+    .overview-info small {
+      display: block;
+      margin-bottom: 6px;
+      color: #718096;
+    }
+
+    .overview-info h6 {
+      margin: 0;
+      color: #17213c;
+      font-weight: 600;
+    }
+
+    /* ==========================================================
+       CTI
+    ========================================================== */
+
+    .cti-card {
+      min-height: 255px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .cti-card h5 {
+      font-weight: 700;
+      margin-top: 7px;
+      color: #17213c;
+    }
+
+    .cti-circle {
+      width: 185px;
+      height: 185px;
+      margin: 18px auto;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background:
+        radial-gradient(circle at center, #ffffff 61%, transparent 62%),
+        conic-gradient(
+          #4d8df7 0deg,
+          #6955e8 180deg,
+          #20b8a6 290deg,
+          #e2e6eb 290deg
+        );
+    }
+
+    .cti-circle h1 {
+      margin: 0;
+      font-size: 50px;
+      font-weight: 750;
+      color: #17213c;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cti-circle span {
+      color: #526b88;
+      position: relative;
+      z-index: 2;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 25px;
+      background: #e8fff4;
+      color: #059669;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ==========================================================
+       SCORE CARDS
+    ========================================================== */
+
+    .score-card {
+      padding: 24px;
+      min-height: 235px;
+    }
+
+    .score-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .score-icon.green {
+      background: #e5f8ef;
+      color: #198754;
+    }
+
+    .score-icon.blue {
+      background: #e7f1ff;
+      color: #0d6efd;
+    }
+
+    .score-icon.purple {
+      background: #eeeaff;
+      color: #6941c6;
+    }
+
+    .score-icon.orange {
+      background: #fff0df;
+      color: #fd7e14;
+    }
+
+    .score-icon.teal {
+      background: #e3faf7;
+      color: #0f9d8a;
+    }
+
+    .score-card h6 {
+      color: #526b88;
+      font-weight: 600;
+      margin: 7px 0;
+    }
+
+    .score-card h2 {
+      color: #17213c;
+      font-weight: 750;
+      margin: 8px 0;
+    }
+
+    .score-card h2 span {
+      font-size: 14px;
+      color: #718096;
+      font-weight: 500;
+    }
+
+    .score-card p {
+      font-size: 12px;
+      color: #718096;
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    .progress {
+      height: 7px;
+      border-radius: 10px;
+      background: #edf0f4;
+    }
+
+    .progress-bar {
+      border-radius: 10px;
+    }
+
+    /* ==========================================================
+       ANALYTICS
+    ========================================================== */
+
+    .analytics-card {
+      padding: 28px;
+      min-height: 380px;
+    }
+
+    .card-header-custom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .card-header-custom h5 {
+      margin: 0;
+      font-weight: 700;
+      color: #17213c;
+    }
+
+    .card-header-custom small {
+      color: #718096;
+    }
+
+    .risk-list {
+      margin-top: 20px;
+    }
+
+    .risk-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .risk-item span {
+      color: #526b88;
+      font-size: 14px;
+    }
+
+    .risk-item strong {
+      font-size: 14px;
+    }
+
+    /* ==========================================================
+       PROFILE MODAL
+    ========================================================== */
+
+    .profile-modal-header {
+      border-bottom: none;
+      padding: 25px 28px 10px;
+    }
+
+    .profile-modal-body {
+      padding: 10px 28px 28px;
+    }
+
+    .profile-modal-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #e7f1ff;
+      color: #0d6efd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+    }
+
+    .profile-detail {
+      padding: 15px;
+      background: #f8f9fb;
+      border-radius: 13px;
+      height: 100%;
+    }
+
+    .profile-detail-label {
+      font-size: 12px;
+      color: #718096;
+      margin-bottom: 5px;
+    }
+
+    .profile-detail-value {
+      font-weight: 700;
+      color: #17213c;
+    }
+
+    /* ==========================================================
+       SEARCH HIGHLIGHT
+    ========================================================== */
+
+    .search-highlight {
+      outline: 3px solid rgba(13, 110, 253, 0.16);
+      transition: outline 0.2s ease;
+    }
+
+    /* ==========================================================
+       RESPONSIVE
+    ========================================================== */
+
+    @media (max-width: 992px) {
+
+      .dashboard-header h1 {
+        font-size: 40px;
+      }
+
+      .search-box {
+        width: 320px;
+      }
+
+    }
+
+    @media (max-width: 768px) {
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .top-profile {
+        justify-content: flex-end;
+      }
+
+      .dashboard-header h1 {
+        font-size: 34px;
+      }
+
+      .overview-card {
+        padding: 24px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+  {% include 'navbar.html' %}
+
+
+  <div class="dashboard-wrapper">
+
+
+    <!-- ==================================================
+         TOP BAR
+    ================================================== -->
+
+    <div class="topbar">
+
+      <!-- SEARCH -->
+
+      <div class="search-box">
+
+        <i class="bi bi-search"></i>
+
+        <input
+          id="dashboardSearch"
+          type="text"
+          autocomplete="off"
+          placeholder="Search customer, CTI, risk, score or policy...">
+
+        <div
+          id="searchResults"
+          class="search-results">
+        </div>
+
+      </div>
+
+
+      <!-- ADMIN PROFILE -->
+
+      <div class="top-profile">
+
+        <div class="admin-avatar">
+
+          <i class="bi bi-person"></i>
+
+        </div>
+
+        <div>
+
+          <h6>
+            {{ session.get('admin_name', 'Admin') }}
+          </h6>
+
+          <small>
+            TrustLens AI
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         DASHBOARD HEADER
+    ================================================== -->
+
+    <div class="dashboard-header">
+
+      <span class="live-badge">
+
+        <i class="bi bi-circle-fill"></i>
+
+        Live • Behavioural Engine Operational
+
+      </span>
+
+
+      <h1>
+
+        Behavioural Trust Assessment
+
+        <span>Dashboard</span>
+
+      </h1>
+
+
+      <p>
+
+        Analyze customer behaviour, generate Customer Trust Index (CTI),
+        detect behavioural anomalies and automatically recommend adaptive
+        seller protection policies.
+
+      </p>
+
+
+      <div class="header-buttons">
+
+        <a
+          href="{{ url_for('customer_analysis') }}"
+          class="btn btn-dark">
+
+          <i class="bi bi-arrow-repeat me-2"></i>
+
+          Re-analyse Customer
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         CHECK WHETHER ASSESSMENT EXISTS
+    ================================================== -->
+
+    {% if latest_assessment %}
+
+
+    <!-- ==================================================
+         PREPARE REAL VALUES
+    ================================================== -->
+
+    {% set cti_value = latest_assessment.cti|float %}
+    {% set rbs_value = latest_assessment.rbs|float %}
+    {% set ais_value = latest_assessment.ais|float %}
+    {% set cis_value = latest_assessment.cis|float %}
+    {% set res_value = latest_assessment.res|float %}
+    {% set pes_value = latest_assessment.pes|float %}
+
+
+    {% if cti_value <= 1 %}
+      {% set cti_percent = cti_value * 100 %}
+    {% else %}
+      {% set cti_percent = cti_value %}
+    {% endif %}
+
+
+    {% if rbs_value <= 1 %}
+      {% set rbs_percent = rbs_value * 100 %}
+    {% else %}
+      {% set rbs_percent = rbs_value %}
+    {% endif %}
+
+
+    {% if ais_value <= 1 %}
+      {% set ais_percent = ais_value * 100 %}
+    {% else %}
+      {% set ais_percent = ais_value %}
+    {% endif %}
+
+
+    {% if cis_value <= 1 %}
+      {% set cis_percent = cis_value * 100 %}
+    {% else %}
+      {% set cis_percent = cis_value %}
+    {% endif %}
+
+
+    {% if res_value <= 1 %}
+      {% set res_percent = res_value * 100 %}
+    {% else %}
+      {% set res_percent = res_value %}
+    {% endif %}
+
+
+    {% if pes_value <= 1 %}
+      {% set pes_percent = pes_value * 100 %}
+    {% else %}
+      {% set pes_percent = pes_value %}
+    {% endif %}
+
+
+    <!-- ==================================================
+         CUSTOMER OVERVIEW + CTI
+    ================================================== -->
+
+    <div class="row g-4">
+
+
+      <!-- CUSTOMER OVERVIEW -->
+
+      <div class="col-lg-8">
+
+        <div
+          class="overview-card"
+          id="customerOverview">
+
+          <div class="d-flex justify-content-between">
+
+            <div>
+
+              <small>
+                CUSTOMER OVERVIEW
+              </small>
+
+
+              <h4>
+                {{ latest_assessment.customer_name }}
+              </h4>
+
+
+              <div class="badges">
+
+
+                <!-- TRUST LEVEL -->
+
+                {% if latest_assessment.trust_level == 'High Trust' %}
+
+                <span class="badge bg-success">
+                  High Trust
+                </span>
+
+                {% elif latest_assessment.trust_level == 'Medium Trust' %}
+
+                <span class="badge bg-warning text-dark">
+                  Medium Trust
+                </span>
+
+                {% elif latest_assessment.trust_level == 'Low Trust' %}
+
+                <span class="badge bg-warning text-dark">
+                  Low Trust
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-danger">
+                  Critical Trust
+                </span>
+
+                {% endif %}
+
+
+                <!-- BEHAVIOURAL RISK -->
+
+                {% if latest_assessment.anomaly_prediction|int == -1 %}
+
+                <span class="badge bg-danger">
+                  High Risk
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-success">
+                  Normal
+                </span>
+
+                {% endif %}
+
+
+                <!-- CUSTOMER SEGMENT -->
+
+                <span class="badge bg-primary">
+                  {{ latest_assessment.customer_segment }}
+                </span>
+
+
+              </div>
+
+            </div>
+
+
+            <!-- VIEW PROFILE -->
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary profile-button"
+              data-bs-toggle="modal"
+              data-bs-target="#profileModal">
+
+              <i class="bi bi-person-vcard me-2"></i>
+
+              View Profile
+
+            </button>
+
+
+          </div>
+
+
+          <hr class="overview-divider">
+
+
+          <div class="row overview-info">
+
+            <div class="col-md-4">
+
+              <small>
+                Customer ID
+              </small>
+
+              <h6>
+                {{ latest_assessment.customer_id }}
+              </h6>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+              <small>
+                Segment
+              </small>
+
+              <h6>
+                {{ latest_assessment.customer_segment }}
+              </h6>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+              <small>
+                Platform
+              </small>
+
+              <h6>
+                {{ latest_assessment.platform }}
+              </h6>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CTI CARD -->
+
+      <div class="col-lg-4">
+
+        <div class="cti-card">
+
+          <small>
+            CUSTOMER TRUST INDEX
+          </small>
+
+          <h5>
+            Live CTI
+          </h5>
+
+
+          <div class="cti-circle">
+
+            <h1>
+              {{ "%.0f"|format(cti_percent) }}
+            </h1>
+
+            <span>
+              /100
+            </span>
+
+          </div>
+
+
+          <span class="status-pill">
+
+            {{ latest_assessment.trust_level }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         BEHAVIOUR SCORE CARDS
+    ================================================== -->
+
+    <div class="row g-4 mt-2">
+
+
+      <!-- RBS -->
+
+      <div class="col-lg col-md-6">
+
+        <div class="score-card searchable-card">
+
+          <div class="score-icon green">
+            <i class="bi bi-arrow-repeat"></i>
+          </div>
+
+          <small>
+            RBS
+          </small>
+
+          <h6>
+            Return Behaviour Score
+          </h6>
+
+          <h2>
+
+            {{ "%.0f"|format(rbs_percent) }}
+
+            <span>
+              /100
+            </span>
+
+          </h2>
+
+
+          <div class="progress mt-3">
+
+            <div
+              class="progress-bar bg-success"
+              style="width: {{ rbs_percent }}%;">
+            </div>
+
+          </div>
+
+
+          <p>
+            Return behaviour score
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- AIS -->
+
+      <div class="col-lg col-md-6">
+
+        <div class="score-card searchable-card">
+
+          <div class="score-icon blue">
+            <i class="bi bi-shield-check"></i>
+          </div>
+
+          <small>
+            AIS
+          </small>
+
+          <h6>
+            Account Integrity Score
+          </h6>
+
+          <h2>
+
+            {{ "%.0f"|format(ais_percent) }}
+
+            <span>
+              /100
+            </span>
+
+          </h2>
+
+
+          <div class="progress mt-3">
+
+            <div
+              class="progress-bar bg-primary"
+              style="width: {{ ais_percent }}%;">
+            </div>
+
+          </div>
+
+
+          <p>
+            Account integrity score
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- CIS -->
+
+      <div class="col-lg col-md-6">
+
+        <div class="score-card searchable-card">
+
+          <div class="score-icon purple">
+            <i class="bi bi-person-check"></i>
+          </div>
+
+          <small>
+            CIS
+          </small>
+
+          <h6>
+            Customer Integrity Score
+          </h6>
+
+          <h2>
+
+            {{ "%.0f"|format(cis_percent) }}
+
+            <span>
+              /100
+            </span>
+
+          </h2>
+
+
+          <div class="progress mt-3">
+
+            <div
+              class="progress-bar bg-info"
+              style="width: {{ cis_percent }}%;">
+            </div>
+
+          </div>
+
+
+          <p>
+            Customer integrity score
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- RES -->
+
+      <div class="col-lg col-md-6">
+
+        <div class="score-card searchable-card">
+
+          <div class="score-icon orange">
+            <i class="bi bi-box-seam"></i>
+          </div>
+
+          <small>
+            RES
+          </small>
+
+          <h6>
+            Return Experience Score
+          </h6>
+
+          <h2>
+
+            {{ "%.0f"|format(res_percent) }}
+
+            <span>
+              /100
+            </span>
+
+          </h2>
+
+
+          <div class="progress mt-3">
+
+            <div
+              class="progress-bar bg-warning"
+              style="width: {{ res_percent }}%;">
+            </div>
+
+          </div>
+
+
+          <p>
+            Return experience score
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- PES -->
+
+      <div class="col-lg col-md-6">
+
+        <div class="score-card searchable-card">
+
+          <div class="score-icon teal">
+            <i class="bi bi-cart-check"></i>
+          </div>
+
+          <small>
+            PES
+          </small>
+
+          <h6>
+            Purchase Engagement Score
+          </h6>
+
+          <h2>
+
+            {{ "%.0f"|format(pes_percent) }}
+
+            <span>
+              /100
+            </span>
+
+          </h2>
+
+
+          <div class="progress mt-3">
+
+            <div
+              class="progress-bar bg-success"
+              style="width: {{ pes_percent }}%;">
+            </div>
+
+          </div>
+
+
+          <p>
+            Purchase engagement score
+          </p>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         ANALYTICS
+    ================================================== -->
+
+    <div class="row g-4 mt-2">
+
+
+      <!-- CTI HISTORY -->
+
+      <div class="col-lg-8">
+
+        <div class="analytics-card">
+
+          <div class="card-header-custom">
+
+            <div>
+
+              <h5>
+                Purchase & Return Analytics
+              </h5>
+
+              <small>
+                Latest TrustLens Assessments
+              </small>
+
+            </div>
+
+            <span class="badge bg-light text-dark">
+              CTI
+            </span>
+
+          </div>
+
+
+          <div style="height: 300px;">
+
+            <canvas id="purchaseChart"></canvas>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- BEHAVIOUR RISK -->
+
+      <div class="col-lg-4">
+
+        <div class="analytics-card">
+
+          <div class="card-header-custom">
+
+            <h5>
+              Behaviour Risk Analysis
+            </h5>
+
+          </div>
+
+
+          <div class="risk-list">
+
+
+            <!-- FRAUD RISK -->
+
+            <div class="risk-item">
+
+              <span>
+                Fraud Risk
+              </span>
+
+
+              {% if latest_assessment.anomaly_prediction|int == -1 %}
+
+              <strong class="text-danger">
+                High
+              </strong>
+
+              {% else %}
+
+              <strong class="text-success">
+                Low
+              </strong>
+
+              {% endif %}
+
+            </div>
+
+
+            <div class="progress mb-3">
+
+              {% if latest_assessment.anomaly_prediction == 'High Risk' %}
+
+              <div
+                class="progress-bar bg-danger"
+                style="width: 80%;">
+              </div>
+
+              {% else %}
+
+              <div
+                class="progress-bar bg-success"
+                style="width: 20%;">
+              </div>
+
+              {% endif %}
+
+            </div>
+
+
+            <!-- RETURN ABUSE -->
+
+            <div class="risk-item">
+
+              <span>
+                Return Abuse
+              </span>
+
+
+              {% if rbs_percent >= 75 %}
+
+              <strong class="text-success">
+                Low
+              </strong>
+
+              {% elif rbs_percent >= 50 %}
+
+              <strong class="text-warning">
+                Medium
+              </strong>
+
+              {% else %}
+
+              <strong class="text-danger">
+                High
+              </strong>
+
+              {% endif %}
+
+            </div>
+
+
+            <div class="progress mb-3">
+
+              <div
+                class="progress-bar bg-warning"
+                style="width: {{ 100 - rbs_percent }}%;">
+              </div>
+
+            </div>
+
+
+            <!-- ACCOUNT INTEGRITY -->
+
+            <div class="risk-item">
+
+              <span>
+                Account Integrity
+              </span>
+
+
+              {% if ais_percent >= 75 %}
+
+              <strong class="text-primary">
+                Excellent
+              </strong>
+
+              {% elif ais_percent >= 50 %}
+
+              <strong class="text-warning">
+                Moderate
+              </strong>
+
+              {% else %}
+
+              <strong class="text-danger">
+                Poor
+              </strong>
+
+              {% endif %}
+
+            </div>
+
+
+            <div class="progress mb-3">
+
+              <div
+                class="progress-bar bg-primary"
+                style="width: {{ ais_percent }}%;">
+              </div>
+
+            </div>
+
+
+            <!-- CUSTOMER TRUST -->
+
+            <div class="risk-item">
+
+              <span>
+                Customer Trust
+              </span>
+
+              <strong class="text-success">
+
+                {{ "%.0f"|format(cti_percent) }}
+
+                /100
+
+              </strong>
+
+            </div>
+
+
+            <div class="progress">
+
+              <div
+                class="progress-bar bg-success"
+                style="width: {{ cti_percent }}%;">
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- ==================================================
+         NO ASSESSMENT
+    ================================================== -->
+
+    <div class="alert alert-info mt-4">
+
+      <h5>
+        No customer assessment available yet.
+      </h5>
+
+      <p>
+        Go to Customer Analysis and analyze a customer
+        to populate the dashboard with real TrustLens AI results.
+      </p>
+
+
+      <a
+        href="{{ url_for('customer_analysis') }}"
+        class="btn btn-primary">
+
+        <i class="bi bi-cpu me-2"></i>
+
+        Analyze Customer
+
+      </a>
+
+    </div>
+
+
+    {% endif %}
+
+
+  </div>
+
+
+  <!-- ==================================================
+       CUSTOMER PROFILE MODAL
+  ================================================== -->
+
+  {% if latest_assessment %}
+
+  <div
+    class="modal fade"
+    id="profileModal"
+    tabindex="-1"
+    aria-labelledby="profileModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+      <div class="modal-content border-0 rounded-4 shadow">
+
+        <div class="modal-header profile-modal-header">
+
+          <div class="d-flex align-items-center gap-3">
+
+            <div class="profile-modal-icon">
+
+              <i class="bi bi-person-vcard"></i>
+
+            </div>
+
+            <div>
+
+              <h5
+                class="modal-title fw-bold"
+                id="profileModalLabel">
+
+                Customer Profile
+
+              </h5>
+
+              <small class="text-muted">
+
+                TrustLens AI customer overview
+
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body profile-modal-body">
+
+
+          <div class="mb-4">
+
+            <h4 class="fw-bold mb-1">
+
+              {{ latest_assessment.customer_name }}
+
+            </h4>
+
+            <span class="text-muted">
+
+              Customer ID #{{ latest_assessment.customer_id }}
+
+            </span>
+
+          </div>
+
+
+          <div class="row g-3">
+
+
+            <!-- CUSTOMER ID -->
+
+            <div class="col-md-6">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  Customer ID
+                </div>
+
+                <div class="profile-detail-value">
+                  #{{ latest_assessment.customer_id }}
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- SEGMENT -->
+
+            <div class="col-md-6">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  Customer Segment
+                </div>
+
+                <div class="profile-detail-value">
+                  {{ latest_assessment.customer_segment }}
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- PLATFORM -->
+
+            <div class="col-md-6">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  Platform
+                </div>
+
+                <div class="profile-detail-value">
+                  {{ latest_assessment.platform }}
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- CTI -->
+
+            <div class="col-md-6">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  Customer Trust Index
+                </div>
+
+                <div class="profile-detail-value">
+                  {{ "%.0f"|format(cti_percent) }} / 100
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- TRUST LEVEL -->
+
+            <div class="col-md-6">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  ASPE Trust Level
+                </div>
+
+                <div class="profile-detail-value">
+
+                  {{ latest_assessment.trust_level }}
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- BEHAVIOURAL RISK -->
+
+            <div class="col-md-6">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  Behavioural Risk
+                </div>
+
+                <div class="profile-detail-value">
+
+                  {% if latest_assessment.anomaly_prediction|int == -1 %}
+
+                    <span class="text-danger">
+                      High Risk
+                    </span>
+
+                  {% else %}
+
+                    <span class="text-success">
+                      Normal
+                    </span>
+
+                  {% endif %}
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- RBS -->
+
+            <div class="col-md-4">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  RBS
+                </div>
+
+                <div class="profile-detail-value">
+                  {{ "%.0f"|format(rbs_percent) }} / 100
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- AIS -->
+
+            <div class="col-md-4">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  AIS
+                </div>
+
+                <div class="profile-detail-value">
+                  {{ "%.0f"|format(ais_percent) }} / 100
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- CIS -->
+
+            <div class="col-md-4">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  CIS
+                </div>
+
+                <div class="profile-detail-value">
+                  {{ "%.0f"|format(cis_percent) }} / 100
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- RES -->
+
+            <div class="col-md-6">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  RES
+                </div>
+
+                <div class="profile-detail-value">
+                  {{ "%.0f"|format(res_percent) }} / 100
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- PES -->
+
+            <div class="col-md-6">
+
+              <div class="profile-detail">
+
+                <div class="profile-detail-label">
+                  PES
+                </div>
+
+                <div class="profile-detail-value">
+                  {{ "%.0f"|format(pes_percent) }} / 100
+                </div>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+
+          <div class="d-flex justify-content-end gap-2 mt-4">
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal">
+
+              Close
+
+            </button>
+
+
+            <a
+              href="{{ url_for('customer_analysis') }}"
+              class="btn btn-primary">
+
+              <i class="bi bi-bar-chart-line me-2"></i>
+
+              Open Full Analysis
+
+            </a>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  {% endif %}
+
+
+  <!-- ==================================================
+       BOOTSTRAP JS
+  ================================================== -->
+
+  <script
+    src="{{ url_for('static', filename='bootstrap/bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js') }}">
+  </script>
+
+
+  <!-- ==================================================
+       CHART.JS
+  ================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+  <!-- ==================================================
+       REAL DATABASE CHART
+  ================================================== -->
+
+  <script>
+
+    const chartLabels =
+      {{ chart_labels | tojson }};
+
+    const chartValues =
+      {{ chart_values | tojson }};
+
+
+    const chartCanvas =
+      document.getElementById("purchaseChart");
+
+
+    if (
+      chartCanvas &&
+      chartLabels.length > 0
+    ) {
+
+      new Chart(
+        chartCanvas,
+        {
+
+          type: "line",
+
+          data: {
+
+            labels: chartLabels,
+
+            datasets: [
+
+              {
+
+                label: "Customer Trust Index",
+
+                data: chartValues,
+
+                tension: 0.35,
+
+                fill: true,
+
+                borderWidth: 2,
+
+                pointRadius: 4
+
+              }
+
+            ]
+
+          },
+
+
+          options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+
+              y: {
+
+                beginAtZero: true,
+
+                max: 100
+
+              }
+
+            },
+
+
+            plugins: {
+
+              legend: {
+
+                display: true
+
+              }
+
+            }
+
+          }
+
+        }
+
+      );
+
+    }
+
+  </script>
+
+
+  <!-- ==================================================
+       DASHBOARD SEARCH
+  ================================================== -->
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+
+        const searchInput =
+          document.getElementById(
+            "dashboardSearch"
+          );
+
+
+        const searchResults =
+          document.getElementById(
+            "searchResults"
+          );
+
+
+        const customerOverview =
+          document.getElementById(
+            "customerOverview"
+          );
+
+
+        if (
+          !searchInput ||
+          !searchResults
+        ) {
+          return;
+        }
+
+
+        const searchableData = [
+
+          {
+            title: "{{ latest_assessment.customer_name|default('') }}",
+            subtitle:
+              "Customer ID {{ latest_assessment.customer_id|default('') }} • {{ latest_assessment.customer_segment|default('') }}",
+            target: "customer"
+          },
+
+          {
+            title: "Customer Trust Index",
+            subtitle:
+              "{{ '%.0f'|format(cti_percent|default(0)) }} / 100 • {{ latest_assessment.trust_level|default('') }}",
+            target: "cti"
+          },
+
+          {
+            title: "Behavioural Risk",
+            subtitle:
+              "{% if latest_assessment and latest_assessment.anomaly_prediction|int == -1 %}High Risk{% else %}Normal{% endif %}",
+            target: "risk"
+          },
+
+          {
+            title: "Return Behaviour Score",
+            subtitle:
+              "RBS {{ '%.0f'|format(rbs_percent|default(0)) }} / 100",
+            target: "rbs"
+          },
+
+          {
+            title: "Account Integrity Score",
+            subtitle:
+              "AIS {{ '%.0f'|format(ais_percent|default(0)) }} / 100",
+            target: "ais"
+          },
+
+          {
+            title: "Customer Integrity Score",
+            subtitle:
+              "CIS {{ '%.0f'|format(cis_percent|default(0)) }} / 100",
+            target: "cis"
+          },
+
+          {
+            title: "Return Experience Score",
+            subtitle:
+              "RES {{ '%.0f'|format(res_percent|default(0)) }} / 100",
+            target: "res"
+          },
+
+          {
+            title: "Purchase Engagement Score",
+            subtitle:
+              "PES {{ '%.0f'|format(pes_percent|default(0)) }} / 100",
+            target: "pes"
+          },
+
+          {
+            title: "Seller Protection Policy",
+            subtitle:
+              "{{ latest_assessment.trust_level|default('') }} • Adaptive protection",
+            target: "policy"
+          }
+
+        ];
+
+
+        function hideResults() {
+
+          searchResults.style.display =
+            "none";
+
+          searchResults.innerHTML = "";
+
+        }
+
+
+        function highlightTarget(target) {
+
+          document
+            .querySelectorAll(".search-highlight")
+            .forEach(
+              function (element) {
+
+                element.classList.remove(
+                  "search-highlight"
+                );
+
+              }
+            );
+
+
+          let element = null;
+
+
+          if (target === "customer") {
+
+            element =
+              document.getElementById(
+                "customerOverview"
+              );
+
+          }
+
+
+          if (target === "cti") {
+
+            element =
+              document.querySelector(
+                ".cti-card"
+              );
+
+          }
+
+
+          if (
+            target === "risk" ||
+            target === "policy"
+          ) {
+
+            element =
+              document.querySelector(
+                ".analytics-card:last-child"
+              );
+
+          }
+
+
+          if (
+            target === "rbs" ||
+            target === "ais" ||
+            target === "cis" ||
+            target === "res" ||
+            target === "pes"
+          ) {
+
+            const cards =
+              document.querySelectorAll(
+                ".score-card"
+              );
+
+
+            const indexMap = {
+
+              rbs: 0,
+              ais: 1,
+              cis: 2,
+              res: 3,
+              pes: 4
+
+            };
+
+
+            element =
+              cards[
+                indexMap[target]
+              ];
+
+          }
+
+
+          if (element) {
+
+            element.classList.add(
+              "search-highlight"
+            );
+
+
+            element.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+
+
+            setTimeout(
+              function () {
+
+                element.classList.remove(
+                  "search-highlight"
+                );
+
+              },
+              1800
+            );
+
+          }
+
+        }
+
+
+        function showResults(query) {
+
+          const normalized =
+            query.toLowerCase().trim();
+
+
+          if (!normalized) {
+
+            hideResults();
+
+            return;
+
+          }
+
+
+          const matches =
+            searchableData.filter(
+              function (item) {
+
+                return (
+                  item.title
+                    .toLowerCase()
+                    .includes(normalized)
+                  ||
+                  item.subtitle
+                    .toLowerCase()
+                    .includes(normalized)
+                );
+
+              }
+            );
+
+
+          searchResults.innerHTML = "";
+
+
+          if (
+            matches.length === 0
+          ) {
+
+            searchResults.innerHTML = `
+
+              <div class="search-result-item">
+
+                <div class="search-result-title">
+                  No results found
+                </div>
+
+                <div class="search-result-subtitle">
+                  Try customer name, CTI, RBS, AIS, CIS, RES, PES, risk or policy.
+                </div>
+
+              </div>
+
+            `;
+
+          }
+
+          else {
+
+            matches.forEach(
+              function (item) {
+
+                const result =
+                  document.createElement(
+                    "div"
+                  );
+
+
+                result.className =
+                  "search-result-item";
+
+
+                result.innerHTML = `
+
+                  <div class="search-result-title">
+                    ${item.title}
+                  </div>
+
+                  <div class="search-result-subtitle">
+                    ${item.subtitle}
+                  </div>
+
+                `;
+
+
+                result.addEventListener(
+                  "click",
+                  function () {
+
+                    searchInput.value =
+                      item.title;
+
+                    hideResults();
+
+                    highlightTarget(
+                      item.target
+                    );
+
+                  }
+                );
+
+
+                searchResults.appendChild(
+                  result
+                );
+
+              }
+            );
+
+          }
+
+
+          searchResults.style.display =
+            "block";
+
+        }
+
+
+        searchInput.addEventListener(
+          "input",
+          function () {
+
+            showResults(
+              searchInput.value
+            );
+
+          }
+        );
+
+
+        searchInput.addEventListener(
+          "keydown",
+          function (event) {
+
+            if (
+              event.key === "Escape"
+            ) {
+
+              searchInput.value = "";
+
+              hideResults();
+
+            }
+
+          }
+        );
+
+
+        document.addEventListener(
+          "click",
+          function (event) {
+
+            if (
+              !searchInput.contains(event.target)
+              &&
+              !searchResults.contains(event.target)
+            ) {
+
+              hideResults();
+
+            }
+
+          }
+        );
+
+
+      }
+    );
+
+  </script>
+
+
+</body>
+
+</html>
