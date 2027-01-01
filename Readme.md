@@ -7,6 +7,10 @@ TrustLens AI is an AI-based customer trust and risk assessment system designed f
 The system further uses an Adaptive Seller Protection Engine (ASPE) to recommend appropriate seller-protection actions based on the customer's trust level and detected risk.
 
 ---
+## Live Demo
+
+🔗 https://trust-lens-ai-pi.vercel.app/
+---
 
 ## 🚀 Project Overview
 
