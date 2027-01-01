@@ -1,6 +1,9 @@
 Flask
 mysql-connector-python
-pandas
-numpy
+pandas==3.0.5
+numpy==2.5.3
 scikit-learn==1.9.0
-joblib
+joblib==1.6.0
+python-dotenv
+certifi
+gunicorn

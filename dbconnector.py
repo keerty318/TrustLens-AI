@@ -1,5 +1,6 @@
 import mysql.connector
 import os
+import certifi
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -7,19 +8,23 @@ load_dotenv()
 
 def get_db_connection():
 
-    try:
+    host = os.getenv("DB_HOST", "localhost")
 
-        connection = mysql.connector.connect(
-            host=os.getenv("DB_HOST"),
-            user=os.getenv("DB_USER"),
-            password=os.getenv("DB_PASSWORD"),
-            database=os.getenv("DB_NAME")
-        )
+    config = {
+        "host": host,
+        "port": int(os.getenv("DB_PORT", "3306")),
+        "user": os.getenv("DB_USER"),
+        "password": os.getenv("DB_PASSWORD"),
+        "database": os.getenv("DB_NAME")
+    }
 
-        return connection
+    # Secure connection for TiDB Cloud
+    if host not in ("localhost", "127.0.0.1"):
 
-    except mysql.connector.Error as e:
+        config.update({
+            "ssl_ca": certifi.where(),
+            "ssl_verify_cert": True,
+            "ssl_verify_identity": True
+        })
 
-        raise ConnectionError(
-            f"Failed to connect to TrustLens AI database: {e}"
-        ) from e
+    return mysql.connector.connect(**config)
