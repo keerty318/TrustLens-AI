@@ -13,7 +13,7 @@ The system further uses an Adaptive Seller Protection Engine (ASPE) to recommend
 
 ## 🎥 Project Demonstration
 
-🔗 [Watch TrustLens AI Demo](https://drive.google.com/file/d/1WATCd_DachX_p4uKJCq9O5hq-RQz5oZg/view?usp=sharing)
+🔗 [Watch TrustLens AI Demo](https://drive.google.com/file/d/16aJtTjOBTuGTGbKjRrxoqzEIYaYScdJ7/view?usp=sharing)
 ---
 
 ## 🚀 Project Overview
